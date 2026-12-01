@@ -1,9 +1,9 @@
 {
   "groups": {
     "embodied-omni": {
-      "datasets": 122558,
+      "datasets": 122698,
       "models": 79,
-      "total": 122637
+      "total": 122777
     }
   },
   "metric": "downloadsAllTime",
@@ -19,9 +19,9 @@
       "total": 79
     },
     "embodied-reasoner": {
-      "datasets": 28602,
+      "datasets": 28742,
       "models": 0,
-      "total": 28602
+      "total": 28742
     },
     "gft": {
       "datasets": 493,
@@ -50,8 +50,8 @@
     },
     "verirl": {
       "datasets": 806,
-      "models": 627,
-      "total": 1433
+      "models": 629,
+      "total": 1435
     },
     "vla-delta": {
       "datasets": 0,
@@ -72,7 +72,7 @@
     "dataset:lzLiang/EmbodiedMemoryBench": 93956,
     "dataset:tttboy/Veribench-53K": 806,
     "dataset:wx91726/SpatialGen-Bench": 2764,
-    "dataset:zwq2018/embodied_reasoner": 28602,
+    "dataset:zwq2018/embodied_reasoner": 28742,
     "model:Chenbao77/VLA-Rolling": 0,
     "model:OmniAI-ZJU/OMNEX-VL": 67,
     "model:UnderTides/Embodied-Navigator-7B-GRPO": 79,
@@ -84,13 +84,13 @@
     "model:t0rn0d0/VLA-Delta-base": 65,
     "model:t0rn0d0/VLA-Delta-libero": 103,
     "model:t0rn0d0/VLA-Delta-robotwin": 30,
-    "model:tttboy/Verirl-CodeQwen2.5": 627
+    "model:tttboy/Verirl-CodeQwen2.5": 629
   },
   "schemaVersion": 1,
   "team": {
-    "datasets": 132139,
-    "models": 2128,
-    "total": 134267
+    "datasets": 132279,
+    "models": 2130,
+    "total": 134409
   },
-  "updatedAt": "2026-11-30T22:40:16+00:00"
+  "updatedAt": "2026-12-01T11:14:52+00:00"
 }
