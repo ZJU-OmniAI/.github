@@ -1,17 +1,17 @@
 {
   "groups": {
     "embodied-omni": {
-      "datasets": 124233,
+      "datasets": 126813,
       "models": 79,
-      "total": 124312
+      "total": 126892
     }
   },
   "metric": "downloadsAllTime",
   "projects": {
     "embodied-memory-bench": {
-      "datasets": 95128,
+      "datasets": 97708,
       "models": 0,
-      "total": 95128
+      "total": 97708
     },
     "embodied-navigator": {
       "datasets": 0,
@@ -34,19 +34,19 @@
       "total": 445
     },
     "provise": {
-      "datasets": 2799,
+      "datasets": 2817,
       "models": 0,
-      "total": 2799
+      "total": 2817
     },
     "scene-designer": {
-      "datasets": 790,
+      "datasets": 932,
       "models": 151,
-      "total": 941
+      "total": 1083
     },
     "spatial-interactor": {
-      "datasets": 4602,
+      "datasets": 4640,
       "models": 1016,
-      "total": 5618
+      "total": 5656
     },
     "verirl": {
       "datasets": 820,
@@ -67,11 +67,11 @@
   "resources": {
     "dataset:OmniAI-ZJU/NuminaMath-Cot-Distillation-100K": 500,
     "dataset:OmniAI-ZJU/OMNEX-VL-DATA": 378,
-    "dataset:XuanyuLiu/Scene-OTC-Bench": 790,
-    "dataset:kagakouko/LSI-108K": 4602,
-    "dataset:lzLiang/EmbodiedMemoryBench": 95128,
+    "dataset:XuanyuLiu/Scene-OTC-Bench": 932,
+    "dataset:kagakouko/LSI-108K": 4640,
+    "dataset:lzLiang/EmbodiedMemoryBench": 97708,
     "dataset:tttboy/Veribench-53K": 820,
-    "dataset:wx91726/SpatialGen-Bench": 2799,
+    "dataset:wx91726/SpatialGen-Bench": 2817,
     "dataset:zwq2018/embodied_reasoner": 29105,
     "model:Chenbao77/VLA-Rolling": 0,
     "model:OmniAI-ZJU/OMNEX-VL": 67,
@@ -88,9 +88,9 @@
   },
   "schemaVersion": 1,
   "team": {
-    "datasets": 134122,
+    "datasets": 136900,
     "models": 2141,
-    "total": 136263
+    "total": 139041
   },
-  "updatedAt": "2026-12-03T11:36:27+00:00"
+  "updatedAt": "2026-12-04T07:24:02+00:00"
 }
