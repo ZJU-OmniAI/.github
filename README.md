@@ -53,4 +53,4 @@ The current world-model entry is a reading resource. GFT studies LLM reasoning p
 
 VLA-Δ (action learning) and VLA-Rolling (efficient action-chunk inference) sit with VLA-Corrector under Embodied Cerebellum. Scene-Designer (agentic 3D scene generation) sits under Spatial Intelligence. DTCA (RL for diffusion language models) sits under Reasoning & RL and links to arXiv 2610.35201.
 
-Source verification date: 2026-11-21. Project repositories and paper links are provided in the profile next to the corresponding work.
+Source verification date: 2026-11-21. EmbodiedMemory-Bench and Scene-Designer were updated to AAAI 2027 on 2026-12-05 (AAAI-27 main-track notifications went out on 2026-11-30). Project repositories and paper links are provided in the profile next to the corresponding work.
