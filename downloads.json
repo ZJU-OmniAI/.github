@@ -44,9 +44,9 @@
       "total": 1107
     },
     "spatial-interactor": {
-      "datasets": 4753,
+      "datasets": 4815,
       "models": 1023,
-      "total": 5776
+      "total": 5838
     },
     "verirl": {
       "datasets": 872,
@@ -68,7 +68,7 @@
     "dataset:OmniAI-ZJU/NuminaMath-Cot-Distillation-100K": 504,
     "dataset:OmniAI-ZJU/OMNEX-VL-DATA": 381,
     "dataset:XuanyuLiu/Scene-OTC-Bench": 952,
-    "dataset:kagakouko/LSI-108K": 4753,
+    "dataset:kagakouko/LSI-108K": 4815,
     "dataset:lzLiang/EmbodiedMemoryBench": 103209,
     "dataset:tttboy/Veribench-53K": 872,
     "dataset:wx91726/SpatialGen-Bench": 2970,
@@ -88,9 +88,9 @@
   },
   "schemaVersion": 1,
   "team": {
-    "datasets": 143596,
+    "datasets": 143658,
     "models": 2156,
-    "total": 145752
+    "total": 145814
   },
-  "updatedAt": "2026-12-06T10:58:13+00:00"
+  "updatedAt": "2026-12-06T19:11:23+00:00"
 }
