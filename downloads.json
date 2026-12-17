@@ -1,9 +1,9 @@
 {
   "groups": {
     "embodied-omni": {
-      "datasets": 148079,
+      "datasets": 148098,
       "models": 79,
-      "total": 148158
+      "total": 148177
     }
   },
   "metric": "downloadsAllTime",
@@ -19,9 +19,9 @@
       "total": 79
     },
     "embodied-reasoner": {
-      "datasets": 31142,
+      "datasets": 31161,
       "models": 0,
-      "total": 31142
+      "total": 31161
     },
     "gft": {
       "datasets": 550,
@@ -49,9 +49,9 @@
       "total": 6281
     },
     "verirl": {
-      "datasets": 925,
+      "datasets": 942,
       "models": 633,
-      "total": 1558
+      "total": 1575
     },
     "vla-delta": {
       "datasets": 0,
@@ -70,9 +70,9 @@
     "dataset:XuanyuLiu/Scene-OTC-Bench": 1173,
     "dataset:kagakouko/LSI-108K": 5221,
     "dataset:lzLiang/EmbodiedMemoryBench": 116937,
-    "dataset:tttboy/Veribench-53K": 925,
+    "dataset:tttboy/Veribench-53K": 942,
     "dataset:wx91726/SpatialGen-Bench": 3067,
-    "dataset:zwq2018/embodied_reasoner": 31142,
+    "dataset:zwq2018/embodied_reasoner": 31161,
     "model:Chenbao77/VLA-Rolling": 0,
     "model:OmniAI-ZJU/OMNEX-VL": 68,
     "model:UnderTides/Embodied-Navigator-7B-GRPO": 79,
@@ -88,9 +88,9 @@
   },
   "schemaVersion": 1,
   "team": {
-    "datasets": 159421,
+    "datasets": 159457,
     "models": 2223,
-    "total": 161644
+    "total": 161680
   },
-  "updatedAt": "2026-12-16T18:28:25+00:00"
+  "updatedAt": "2026-12-17T13:45:46+00:00"
 }
