@@ -1,17 +1,17 @@
 {
   "groups": {
     "embodied-omni": {
-      "datasets": 148098,
+      "datasets": 148727,
       "models": 79,
-      "total": 148177
+      "total": 148806
     }
   },
   "metric": "downloadsAllTime",
   "projects": {
     "embodied-memory-bench": {
-      "datasets": 116937,
+      "datasets": 117566,
       "models": 0,
-      "total": 116937
+      "total": 117566
     },
     "embodied-navigator": {
       "datasets": 0,
@@ -24,9 +24,9 @@
       "total": 31161
     },
     "gft": {
-      "datasets": 550,
+      "datasets": 551,
       "models": 0,
-      "total": 550
+      "total": 551
     },
     "omnex-vl": {
       "datasets": 406,
@@ -34,19 +34,19 @@
       "total": 474
     },
     "provise": {
-      "datasets": 3067,
+      "datasets": 3077,
       "models": 0,
-      "total": 3067
+      "total": 3077
     },
     "scene-designer": {
-      "datasets": 1173,
+      "datasets": 1192,
       "models": 168,
-      "total": 1341
+      "total": 1360
     },
     "spatial-interactor": {
-      "datasets": 5221,
+      "datasets": 5236,
       "models": 1060,
-      "total": 6281
+      "total": 6296
     },
     "verirl": {
       "datasets": 942,
@@ -65,13 +65,13 @@
     }
   },
   "resources": {
-    "dataset:OmniAI-ZJU/NuminaMath-Cot-Distillation-100K": 550,
+    "dataset:OmniAI-ZJU/NuminaMath-Cot-Distillation-100K": 551,
     "dataset:OmniAI-ZJU/OMNEX-VL-DATA": 406,
-    "dataset:XuanyuLiu/Scene-OTC-Bench": 1173,
-    "dataset:kagakouko/LSI-108K": 5221,
-    "dataset:lzLiang/EmbodiedMemoryBench": 116937,
+    "dataset:XuanyuLiu/Scene-OTC-Bench": 1192,
+    "dataset:kagakouko/LSI-108K": 5236,
+    "dataset:lzLiang/EmbodiedMemoryBench": 117566,
     "dataset:tttboy/Veribench-53K": 942,
-    "dataset:wx91726/SpatialGen-Bench": 3067,
+    "dataset:wx91726/SpatialGen-Bench": 3077,
     "dataset:zwq2018/embodied_reasoner": 31161,
     "model:Chenbao77/VLA-Rolling": 0,
     "model:OmniAI-ZJU/OMNEX-VL": 68,
@@ -88,9 +88,9 @@
   },
   "schemaVersion": 1,
   "team": {
-    "datasets": 159457,
+    "datasets": 160131,
     "models": 2223,
-    "total": 161680
+    "total": 162354
   },
-  "updatedAt": "2026-12-17T13:45:46+00:00"
+  "updatedAt": "2026-12-17T18:42:02+00:00"
 }
