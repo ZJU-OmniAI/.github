@@ -20,6 +20,9 @@
   <a href="#news"><img alt="Media coverage" src="https://img.shields.io/badge/Media-%E9%87%8F%E5%AD%90%E4%BD%8D%20%C2%B7%20%E6%9C%BA%E5%99%A8%E4%B9%8B%E5%BF%83%20%C2%B7%20%E6%96%B0%E6%99%BA%E5%85%83-07C160?style=flat&logo=wechat&logoColor=white" align="top"></a>
   <a href="mailto:zhangwenqi@zju.edu.cn"><img alt="Contact: zhangwenqi@zju.edu.cn" src="https://img.shields.io/badge/Contact-Email-0B6BE0?style=flat&logo=maildotru&logoColor=white" align="top"></a>
   <br>
+  <a href="https://www.xiaohongshu.com/user/profile/68c51ab7000000001901f242" title="小红书：OmniAI 实验室"><img alt="小红书: OmniAI 实验室" src="https://img.shields.io/badge/%E5%B0%8F%E7%BA%A2%E4%B9%A6-OmniAI%20%E5%AE%9E%E9%AA%8C%E5%AE%A4-FF2442?style=flat&logo=xiaohongshu&logoColor=white" align="top"></a>
+  <a href="https://www.xiaohongshu.com/user/profile/60edb5190000000001006e9f" title="小红书：码农祺的经世致用（张文祺）"><img alt="小红书: 张文祺" src="https://img.shields.io/badge/%E5%B0%8F%E7%BA%A2%E4%B9%A6-%E5%BC%A0%E6%96%87%E7%A5%BA-FF2442?style=flat&logo=xiaohongshu&logoColor=white" align="top"></a>
+  <br>
   <a href="https://github.com/ZJU-OmniAI"><img alt="Total GitHub stars" src="https://img.shields.io/github/stars/ZJU-OmniAI?style=social&label=Stars" align="absbottom"></a>
   &nbsp;
   <a href="https://github.com/ZJU-OmniAI"><img alt="Follow ZJU-OmniAI" src="https://img.shields.io/github/followers/ZJU-OmniAI?style=social&label=Follow" align="absbottom"></a>
@@ -49,17 +52,78 @@
   <a href="https://github.com/orgs/ZJU-OmniAI/repositories"><b>All Repositories</b></a>
 </p>
 
-<a name="news"></a><a name="media-coverage"></a><a name="recent-highlights"></a>
+<a name="news"></a><a name="media-coverage"></a><a name="recent-highlights"></a><a name="accepted-papers"></a>
 
 ## News · 最新动态
 
-- **2026.11** &nbsp;`量子位`&nbsp; [《2B模型拿下98.4%成功率！浙大VLA新成果让机器人学会状态变化》](https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&mid=2247944089&idx=3&sn=921607acca3d33beb525df750c81272b&chksm=e9251f0e49a96bc5bc031302fd92ceb5984e597eb46cebeb469be0107602844b039915dec49e#rd) · [**VLA-Δ**](https://github.com/ZJU-OmniAI/VLA-Delta) · [项目主页](https://zju-omniai.github.io/VLA-Delta/)
-- **2026.10** &nbsp;`新智元`&nbsp; [《具身智能体长程记忆：看见不等于记住，浙大提出具身记忆基准》](https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652735627&idx=3&sn=2195898b4588173b111e6ffc13732156) · [**EmbodiedMemory-Bench**](https://github.com/ZJU-OmniAI/Embodied-Omni/tree/main/embodied_memory) · [项目主页](https://zju-omniai.github.io/Embodied-Omni/EmbodiedMemoryBench/)
-- **2026.10** &nbsp;`青稞 AI`&nbsp; [《让大模型从运动和交互中学习空间推理，理解环境变化。浙大团队最新提出Spatial-Interactor》](https://www.qingkeai.online/blog/Spatial-Interactor) · [**Spatial-Interactor**](https://github.com/ZJU-OmniAI/Spatial-Interactor) · [项目主页](https://zju-omniai.github.io/Spatial-Interactor/)
-- **2026.09** &nbsp;`机器之心`&nbsp; [《VLA开环盲区，终于被堵上了：40M Corrector让机器人边做边纠错》](https://mp.weixin.qq.com/s/rfSPbtc2_fRpggXeBPPC3Q) · [**VLA-Corrector**](https://github.com/ZJU-OmniAI/vla-corrector) · [项目主页](https://zju-omniai.github.io/vla-corrector/)
-- **2026.08** &nbsp;`新智英`&nbsp; [《浙大&浙江人形提出高效具身导航模型，统一动作、思考、记忆与强化学习！》](https://mp.weixin.qq.com/s?__biz=MzE5MTA0NzYxMQ==&mid=2247517546&idx=1&sn=36f6f48ef7b205cf90921a6a0326cc68&chksm=97edfe09f63dfb5ccf46fd2d1e053538b6eadff657e2bc32af7dc1723ccae29ccc05cb0620eb#rd) · [**Embodied-Navigator**](https://github.com/ZJU-OmniAI/Embodied-Omni/tree/main/embodied_navigator) · [项目主页](https://zju-omniai.github.io/Embodied-Navigator/)
-- **2026.08** &nbsp;`机器之心`&nbsp; [《让生成式模型「画」出空间智能，而非强迫LLM输出「坐标」! 浙大提出Agentic空间认知评估框架》](https://www.jiqizhixin.com/articles/2026-08-08-4) · [微信原文](https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651049201&idx=3&sn=0d392ccc606293b0469161d091a1d940&chksm=85dcf83ea1bfefa7e91ac9e0132a73729751589a0ef4bfc3e6078a510bda7c0ed3b55d79a251#rd) · [**ProVisE**](https://github.com/ZJU-OmniAI/ProVisE) · [项目主页](https://zju-omniai.github.io/ProVisE/)
-- **2026.07** &nbsp;`具身智能之心`&nbsp; [《40M 补上开环盲区！VLA-Corrector 让 VLA 学会发现并纠错（浙大&达摩院）》](https://mp.weixin.qq.com/s?__biz=MzkyMDY0OTc1NA==&mid=2247540637&idx=1&sn=0f177736092e21a930e0d9dc40a2a583) · [**VLA-Corrector**](https://github.com/ZJU-OmniAI/vla-corrector) · [项目主页](https://zju-omniai.github.io/vla-corrector/)
+<table>
+<tr>
+<td width="57%" valign="top">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/news-media-dark.svg">
+  <img alt="媒体报道 · Media Coverage" src="assets/news-media-light.svg" width="340">
+</picture>
+
+<p><b>2026.11</b>&nbsp; <code>量子位</code><br>
+<a href="https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&mid=2247944089&idx=3&sn=921607acca3d33beb525df750c81272b&chksm=e9251f0e49a96bc5bc031302fd92ceb5984e597eb46cebeb469be0107602844b039915dec49e#rd">《2B模型拿下98.4%成功率！浙大VLA新成果让机器人学会状态变化》</a><br>
+<sub><a href="https://github.com/ZJU-OmniAI/VLA-Delta">VLA-Δ</a> · <a href="https://zju-omniai.github.io/VLA-Delta/">项目主页</a></sub></p>
+<p><b>2026.10</b>&nbsp; <code>新智元</code><br>
+<a href="https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652735627&idx=3&sn=2195898b4588173b111e6ffc13732156">《具身智能体长程记忆：看见不等于记住，浙大提出具身记忆基准》</a><br>
+<sub><a href="https://github.com/ZJU-OmniAI/Embodied-Omni/tree/main/embodied_memory">EmbodiedMemory-Bench</a> · <a href="https://zju-omniai.github.io/Embodied-Omni/EmbodiedMemoryBench/">项目主页</a></sub></p>
+<p><b>2026.10</b>&nbsp; <code>青稞 AI</code><br>
+<a href="https://www.qingkeai.online/blog/Spatial-Interactor">《让大模型从运动和交互中学习空间推理，理解环境变化。浙大团队最新提出Spatial-Interactor》</a><br>
+<sub><a href="https://github.com/ZJU-OmniAI/Spatial-Interactor">Spatial-Interactor</a> · <a href="https://zju-omniai.github.io/Spatial-Interactor/">项目主页</a></sub></p>
+<p><b>2026.09</b>&nbsp; <code>机器之心</code><br>
+<a href="https://mp.weixin.qq.com/s/rfSPbtc2_fRpggXeBPPC3Q">《VLA开环盲区，终于被堵上了：40M Corrector让机器人边做边纠错》</a><br>
+<sub><a href="https://github.com/ZJU-OmniAI/vla-corrector">VLA-Corrector</a> · <a href="https://zju-omniai.github.io/vla-corrector/">项目主页</a></sub></p>
+<p><b>2026.08</b>&nbsp; <code>新智英</code><br>
+<a href="https://mp.weixin.qq.com/s?__biz=MzE5MTA0NzYxMQ==&mid=2247517546&idx=1&sn=36f6f48ef7b205cf90921a6a0326cc68&chksm=97edfe09f63dfb5ccf46fd2d1e053538b6eadff657e2bc32af7dc1723ccae29ccc05cb0620eb#rd">《浙大&浙江人形提出高效具身导航模型，统一动作、思考、记忆与强化学习！》</a><br>
+<sub><a href="https://github.com/ZJU-OmniAI/Embodied-Omni/tree/main/embodied_navigator">Embodied-Navigator</a> · <a href="https://zju-omniai.github.io/Embodied-Navigator/">项目主页</a></sub></p>
+<p><b>2026.08</b>&nbsp; <code>机器之心</code><br>
+<a href="https://www.jiqizhixin.com/articles/2026-08-08-4">《让生成式模型「画」出空间智能，而非强迫LLM输出「坐标」! 浙大提出Agentic空间认知评估框架》</a><br>
+<sub><a href="https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651049201&idx=3&sn=0d392ccc606293b0469161d091a1d940&chksm=85dcf83ea1bfefa7e91ac9e0132a73729751589a0ef4bfc3e6078a510bda7c0ed3b55d79a251#rd">微信原文</a> · <a href="https://github.com/ZJU-OmniAI/ProVisE">ProVisE</a> · <a href="https://zju-omniai.github.io/ProVisE/">项目主页</a></sub></p>
+<p><b>2026.07</b>&nbsp; <code>具身智能之心</code><br>
+<a href="https://mp.weixin.qq.com/s?__biz=MzkyMDY0OTc1NA==&mid=2247540637&idx=1&sn=0f177736092e21a930e0d9dc40a2a583">《40M 补上开环盲区！VLA-Corrector 让 VLA 学会发现并纠错（浙大&达摩院）》</a><br>
+<sub><a href="https://github.com/ZJU-OmniAI/vla-corrector">VLA-Corrector</a> · <a href="https://zju-omniai.github.io/vla-corrector/">项目主页</a></sub></p>
+
+</td>
+<td width="43%" valign="top">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/news-accepted-dark.svg">
+  <img alt="喜报 · Accepted Papers" src="assets/news-accepted-light.svg" width="340">
+</picture>
+
+<p>🎉 <b>2026.12</b>&nbsp; <code>ICLR 2027 × 3</code> 🔥<br>
+恭喜 <a href="https://github.com/ZJU-OmniAI/VLA-Delta"><b>VLA-Δ</b></a>、<b>VLA-Hallucination</b> 和 <a href="https://github.com/ZJU-OmniAI/ProVisE"><b>ProVisE</b></a>（Show, Don't Tell）中稿 ICLR 2027！</p>
+<p>🎉 <b>2026.11</b>&nbsp; <code>AAAI 2027 × 3</code><br>
+恭喜 <a href="https://github.com/ZJU-OmniAI/Embodied-Omni/tree/main/embodied_memory"><b>EmbodiedMemory-Bench</b></a>、<a href="https://github.com/ZJU-OmniAI/Scene-Designer"><b>Scene-Designer</b></a> 和 <b>AttriMem</b> 中稿 AAAI 2027！</p>
+<p>🎉 <b>2026.09</b>&nbsp; <code>NeurIPS 2026</code><br>
+恭喜 <a href="https://github.com/ZJU-OmniAI/vla-corrector"><b>VLA-Corrector</b></a> 中稿 NeurIPS 2026！</p>
+<p>🎉 <b>2026.05</b>&nbsp; <code>ICML 2026</code><br>
+恭喜 <a href="https://github.com/ZJU-OmniAI/MGAP"><b>MGAP</b></a> 中稿 ICML 2026！</p>
+<p>🎉 <b>2026.04</b>&nbsp; <code>ACL 2026 × 2</code><br>
+恭喜 <a href="https://github.com/ZJU-OmniAI/Embodied-Omni/tree/main/embodied_reasoner"><b>Embodied-Reasoner</b></a>（Main）和 <a href="https://github.com/ZJU-OmniAI/GFT"><b>GFT</b></a>（Findings）中稿 ACL 2026！</p>
+<p>🎉 <b>2025.11</b>&nbsp; <code>AAAI 2026</code><br>
+恭喜 <a href="https://github.com/ZJU-OmniAI/OMNEX-VL"><b>OMNEX-VL</b></a> 中稿 AAAI 2026！</p>
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/news-follow-dark.svg">
+  <img alt="小红书 · Follow Us" src="assets/news-follow-light.svg" width="340">
+</picture>
+
+<p>论文解读和团队动态，欢迎关注：</p>
+<p><a href="https://www.xiaohongshu.com/user/profile/68c51ab7000000001901f242"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/links/xhs-lab-dark.svg"><img alt="小红书 · OmniAI 实验室" src="assets/links/xhs-lab-light.svg" height="28"></picture></a>&nbsp;
+<a href="https://www.xiaohongshu.com/user/profile/60edb5190000000001006e9f"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/links/xhs-wenqi-dark.svg"><img alt="小红书 · 张文祺" src="assets/links/xhs-wenqi-light.svg" height="28"></picture></a></p>
+<p><sub>实验室账号「OmniAI」 · 张文祺个人账号「码农祺的经世致用」</sub></p>
+
+</td>
+</tr>
+</table>
+
 
 <a name="featured"></a>
 
@@ -87,7 +151,7 @@
 <tr>
 <td width="50%" valign="top">
 <a href="https://github.com/ZJU-OmniAI/VLA-Delta"><img src="assets/covers/vla-delta.webp" alt="VLA-Δ" width="100%"></a>
-<b><a href="https://github.com/ZJU-OmniAI/VLA-Delta">VLA-Δ</a></b> &nbsp;<code>arXiv 2026</code><br>
+<b><a href="https://github.com/ZJU-OmniAI/VLA-Delta">VLA-Δ</a></b> &nbsp;<code>ICLR 2027</code><br>
 <a href="https://raw.githubusercontent.com/ZJU-OmniAI/.github/hf-download-stats/downloads.json"><img alt="models downloads" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FZJU-OmniAI%2F.github%2Fhf-download-stats%2Fdownloads.json&amp;query=%24.projects%5B%22vla-delta%22%5D.models&amp;label=models+downloads&amp;color=FFD21E&amp;logo=huggingface&amp;cacheSeconds=300" align="absmiddle"></a> <a href="https://github.com/ZJU-OmniAI/VLA-Delta/stargazers"><img alt="VLA-Delta GitHub stars" src="https://img.shields.io/github/stars/ZJU-OmniAI/VLA-Delta?style=flat&amp;logo=github&amp;label=stars&amp;color=181717&amp;cacheSeconds=300" align="absmiddle"></a><br>
 <sub>Don't just imitate actions, understand change: learns physical state transitions for robot control, with 98.4% on LIBERO and 68.0% across five real-robot tasks.</sub><br>
 <sub><a href="https://arxiv.org/abs/2610.21306">Paper</a> · <a href="https://zju-omniai.github.io/VLA-Delta/">Project</a> · <a href="https://huggingface.co/models?search=t0rn0d0/VLA-Delta">🤗 Models</a></sub>
@@ -136,7 +200,7 @@ Action learning, efficient execution, and closed-loop correction. 让机器人�
 <table>
 <tr><th align="left" width="27%">Project</th><th align="left">What it does</th></tr>
 <tr><td valign="top"><b><a href="https://github.com/ZJU-OmniAI/vla-corrector">VLA-Corrector</a></b><br><sub>NeurIPS 2026</sub></td><td valign="top">Monitor visual drift during action chunks, interrupt stale actions, and guide corrective replanning with a lightweight external corrector.<br><sub><a href="https://arxiv.org/abs/2607.01804">Paper</a> · <a href="https://zju-omniai.github.io/vla-corrector/">Project</a></sub><br><a href="https://github.com/ZJU-OmniAI/vla-corrector/stargazers"><img alt="vla-corrector GitHub stars" src="https://img.shields.io/github/stars/ZJU-OmniAI/vla-corrector?style=flat&amp;logo=github&amp;label=stars&amp;color=181717&amp;cacheSeconds=300" align="absmiddle"></a></td></tr>
-<tr><td valign="top"><b><a href="https://github.com/ZJU-OmniAI/VLA-Delta">VLA-Δ</a></b><br><sub>arXiv 2026</sub></td><td valign="top">Learn action-relevant representations from physical state differences, then generate continuous actions with a flow-matching action expert.<br><sub><a href="https://arxiv.org/abs/2610.21306">Paper</a> · <a href="https://zju-omniai.github.io/VLA-Delta/">Project</a> · <a href="https://huggingface.co/models?search=t0rn0d0/VLA-Delta">🤗&nbsp;Models</a></sub><br><a href="https://raw.githubusercontent.com/ZJU-OmniAI/.github/hf-download-stats/downloads.json"><img alt="models downloads" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FZJU-OmniAI%2F.github%2Fhf-download-stats%2Fdownloads.json&amp;query=%24.projects%5B%22vla-delta%22%5D.models&amp;label=models+downloads&amp;color=FFD21E&amp;logo=huggingface&amp;cacheSeconds=300" align="absmiddle"></a> <a href="https://github.com/ZJU-OmniAI/VLA-Delta/stargazers"><img alt="VLA-Delta GitHub stars" src="https://img.shields.io/github/stars/ZJU-OmniAI/VLA-Delta?style=flat&amp;logo=github&amp;label=stars&amp;color=181717&amp;cacheSeconds=300" align="absmiddle"></a></td></tr>
+<tr><td valign="top"><b><a href="https://github.com/ZJU-OmniAI/VLA-Delta">VLA-Δ</a></b><br><sub>ICLR 2027</sub></td><td valign="top">Learn action-relevant representations from physical state differences, then generate continuous actions with a flow-matching action expert.<br><sub><a href="https://arxiv.org/abs/2610.21306">Paper</a> · <a href="https://zju-omniai.github.io/VLA-Delta/">Project</a> · <a href="https://huggingface.co/models?search=t0rn0d0/VLA-Delta">🤗&nbsp;Models</a></sub><br><a href="https://raw.githubusercontent.com/ZJU-OmniAI/.github/hf-download-stats/downloads.json"><img alt="models downloads" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FZJU-OmniAI%2F.github%2Fhf-download-stats%2Fdownloads.json&amp;query=%24.projects%5B%22vla-delta%22%5D.models&amp;label=models+downloads&amp;color=FFD21E&amp;logo=huggingface&amp;cacheSeconds=300" align="absmiddle"></a> <a href="https://github.com/ZJU-OmniAI/VLA-Delta/stargazers"><img alt="VLA-Delta GitHub stars" src="https://img.shields.io/github/stars/ZJU-OmniAI/VLA-Delta?style=flat&amp;logo=github&amp;label=stars&amp;color=181717&amp;cacheSeconds=300" align="absmiddle"></a></td></tr>
 <tr><td valign="top"><b><a href="https://github.com/ZJU-OmniAI/VLA-Rolling">VLA-Rolling</a></b><br><sub>arXiv 2026</sub></td><td valign="top">Carry the unexecuted action tail into the next planning window; a confidence estimator sets renoising and the denoising budget.<br><sub><a href="https://arxiv.org/abs/2610.25043">Paper</a> · <a href="https://chenbao123ww.github.io/VLA-Rolling/">Project</a> · <a href="https://huggingface.co/Chenbao77/VLA-Rolling">🤗&nbsp;Model</a></sub><br><a href="https://huggingface.co/Chenbao77/VLA-Rolling"><img alt="model downloads" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fhuggingface.co%2Fapi%2Fmodels%2FChenbao77%2FVLA-Rolling%3Fexpand%255B%255D%3DdownloadsAllTime&amp;query=%24.downloadsAllTime&amp;label=model+downloads&amp;color=FFD21E&amp;logo=huggingface&amp;cacheSeconds=300" align="absmiddle"></a> <a href="https://github.com/ZJU-OmniAI/VLA-Rolling/stargazers"><img alt="VLA-Rolling GitHub stars" src="https://img.shields.io/github/stars/ZJU-OmniAI/VLA-Rolling?style=flat&amp;logo=github&amp;label=stars&amp;color=181717&amp;cacheSeconds=300" align="absmiddle"></a></td></tr>
 </table>
 
@@ -164,7 +228,7 @@ Learning and evaluating how AI understands and constructs the physical world. �
 <table>
 <tr><th align="left" width="27%">Project</th><th align="left">What it does</th></tr>
 <tr><td valign="top"><b><a href="https://github.com/ZJU-OmniAI/Spatial-Interactor">Spatial-Interactor</a></b><br><sub>arXiv 2026</sub></td><td valign="top">Learn local state transitions and long-horizon spatial reasoning from real and simulated interaction trajectories.<br><sub><a href="https://arxiv.org/abs/2609.23038">Paper</a> · <a href="https://zju-omniai.github.io/Spatial-Interactor/">Project</a> · <a href="https://huggingface.co/models?search=kagakouko/Spatial-Interactor">🤗&nbsp;Models</a> · <a href="https://huggingface.co/datasets/kagakouko/LSI-108K">🤗&nbsp;Data</a></sub><br><a href="https://raw.githubusercontent.com/ZJU-OmniAI/.github/hf-download-stats/downloads.json"><img alt="models downloads" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FZJU-OmniAI%2F.github%2Fhf-download-stats%2Fdownloads.json&amp;query=%24.projects%5B%22spatial-interactor%22%5D.models&amp;label=models+downloads&amp;color=FFD21E&amp;logo=huggingface&amp;cacheSeconds=300" align="absmiddle"></a> <a href="https://huggingface.co/datasets/kagakouko/LSI-108K"><img alt="dataset downloads" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fhuggingface.co%2Fapi%2Fdatasets%2Fkagakouko%2FLSI-108K%3Fexpand%255B%255D%3DdownloadsAllTime&amp;query=%24.downloadsAllTime&amp;label=dataset+downloads&amp;color=FFD21E&amp;logo=huggingface&amp;cacheSeconds=300" align="absmiddle"></a> <a href="https://github.com/ZJU-OmniAI/Spatial-Interactor/stargazers"><img alt="Spatial-Interactor GitHub stars" src="https://img.shields.io/github/stars/ZJU-OmniAI/Spatial-Interactor?style=flat&amp;logo=github&amp;label=stars&amp;color=181717&amp;cacheSeconds=300" align="absmiddle"></a></td></tr>
-<tr><td valign="top"><b><a href="https://github.com/ZJU-OmniAI/ProVisE">ProVisE</a></b><br><sub>arXiv 2026</sub></td><td valign="top">Evaluate spatial cognition through protocol-constrained visual answers, sharing task semantics and metrics across model families.<br><sub><a href="https://arxiv.org/abs/2607.21072">Paper</a> · <a href="https://zju-omniai.github.io/ProVisE/">Project</a> · <a href="https://huggingface.co/datasets/wx91726/SpatialGen-Bench">🤗&nbsp;Data</a></sub><br><a href="https://huggingface.co/datasets/wx91726/SpatialGen-Bench"><img alt="dataset downloads" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fhuggingface.co%2Fapi%2Fdatasets%2Fwx91726%2FSpatialGen-Bench%3Fexpand%255B%255D%3DdownloadsAllTime&amp;query=%24.downloadsAllTime&amp;label=dataset+downloads&amp;color=FFD21E&amp;logo=huggingface&amp;cacheSeconds=300" align="absmiddle"></a> <a href="https://github.com/ZJU-OmniAI/ProVisE/stargazers"><img alt="ProVisE GitHub stars" src="https://img.shields.io/github/stars/ZJU-OmniAI/ProVisE?style=flat&amp;logo=github&amp;label=stars&amp;color=181717&amp;cacheSeconds=300" align="absmiddle"></a></td></tr>
+<tr><td valign="top"><b><a href="https://github.com/ZJU-OmniAI/ProVisE">ProVisE</a></b><br><sub>ICLR 2027</sub></td><td valign="top">Evaluate spatial cognition through protocol-constrained visual answers, sharing task semantics and metrics across model families.<br><sub><a href="https://arxiv.org/abs/2607.21072">Paper</a> · <a href="https://zju-omniai.github.io/ProVisE/">Project</a> · <a href="https://huggingface.co/datasets/wx91726/SpatialGen-Bench">🤗&nbsp;Data</a></sub><br><a href="https://huggingface.co/datasets/wx91726/SpatialGen-Bench"><img alt="dataset downloads" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fhuggingface.co%2Fapi%2Fdatasets%2Fwx91726%2FSpatialGen-Bench%3Fexpand%255B%255D%3DdownloadsAllTime&amp;query=%24.downloadsAllTime&amp;label=dataset+downloads&amp;color=FFD21E&amp;logo=huggingface&amp;cacheSeconds=300" align="absmiddle"></a> <a href="https://github.com/ZJU-OmniAI/ProVisE/stargazers"><img alt="ProVisE GitHub stars" src="https://img.shields.io/github/stars/ZJU-OmniAI/ProVisE?style=flat&amp;logo=github&amp;label=stars&amp;color=181717&amp;cacheSeconds=300" align="absmiddle"></a></td></tr>
 <tr><td valign="top"><b><a href="https://github.com/ZJU-OmniAI/Scene-Designer">Scene-Designer</a></b><br><sub>AAAI 2027</sub></td><td valign="top">Build physically valid, functionally correct, layout-coherent 3D scenes, critique their quality, and refine design decisions with Critic-guided Scene-GRPO.<br><sub><a href="https://arxiv.org/abs/2610.23121">Paper</a> · <a href="https://zju-omniai.github.io/Scene-Designer/">Project</a> · <a href="https://huggingface.co/XuanyuLiu/Scene-Builder-Qwen3-VL-8B-Instruct">🤗&nbsp;Model</a> · <a href="https://huggingface.co/datasets/XuanyuLiu/Scene-OTC-Bench">🤗&nbsp;Data</a></sub><br><a href="https://huggingface.co/XuanyuLiu/Scene-Builder-Qwen3-VL-8B-Instruct"><img alt="model downloads" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fhuggingface.co%2Fapi%2Fmodels%2FXuanyuLiu%2FScene-Builder-Qwen3-VL-8B-Instruct%3Fexpand%255B%255D%3DdownloadsAllTime&amp;query=%24.downloadsAllTime&amp;label=model+downloads&amp;color=FFD21E&amp;logo=huggingface&amp;cacheSeconds=300" align="absmiddle"></a> <a href="https://huggingface.co/datasets/XuanyuLiu/Scene-OTC-Bench"><img alt="dataset downloads" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fhuggingface.co%2Fapi%2Fdatasets%2FXuanyuLiu%2FScene-OTC-Bench%3Fexpand%255B%255D%3DdownloadsAllTime&amp;query=%24.downloadsAllTime&amp;label=dataset+downloads&amp;color=FFD21E&amp;logo=huggingface&amp;cacheSeconds=300" align="absmiddle"></a> <a href="https://github.com/ZJU-OmniAI/Scene-Designer/stargazers"><img alt="Scene-Designer GitHub stars" src="https://img.shields.io/github/stars/ZJU-OmniAI/Scene-Designer?style=flat&amp;logo=github&amp;label=stars&amp;color=181717&amp;cacheSeconds=300" align="absmiddle"></a></td></tr>
 </table>
 
@@ -241,6 +305,8 @@ Find our work useful? A ⭐ on the repository helps others discover it.<br>
 <a href="https://github.com/orgs/ZJU-OmniAI/repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/links/repos-dark.svg"><img alt="All Repositories" src="assets/links/repos-light.svg" height="28"></picture></a>&nbsp;
 <a href="https://huggingface.co/OmniAI-ZJU"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/links/huggingface-dark.svg"><img alt="Hugging Face" src="assets/links/huggingface-light.svg" height="28"></picture></a>&nbsp;
 <a href="#news"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/links/news-dark.svg"><img alt="News" src="assets/links/news-light.svg" height="28"></picture></a>&nbsp;
+<a href="https://www.xiaohongshu.com/user/profile/68c51ab7000000001901f242"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/links/xhs-lab-dark.svg"><img alt="小红书 · OmniAI 实验室" src="assets/links/xhs-lab-light.svg" height="28"></picture></a>&nbsp;
+<a href="https://www.xiaohongshu.com/user/profile/60edb5190000000001006e9f"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/links/xhs-wenqi-dark.svg"><img alt="小红书 · 张文祺" src="assets/links/xhs-wenqi-light.svg" height="28"></picture></a>&nbsp;
 <!-- People link hidden for now (uncomment to show): <a href="https://github.com/ZJU-OmniAI/.github/blob/main/people/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/links/people-dark.svg"><img alt="People" src="assets/links/people-light.svg" height="28"></picture></a>&nbsp; -->
 <a href="mailto:zhangwenqi@zju.edu.cn"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/links/contact-dark.svg"><img alt="Contact" src="assets/links/contact-light.svg" height="28"></picture></a>
 </div>

@@ -3,7 +3,7 @@
 
     INTER_DIR=... NOTO_SC_DIR=... python3 tools/build_profile_assets.py
 
-Outputs go to profile/assets/. Edit the data below (DIRECTIONS, PILLARS, LINKS)
+Outputs go to profile/assets/. Edit the data below (DIRECTIONS, PILLARS, LINKS, NEWS_HEADERS)
 and rerun; never hand-edit the generated SVGs.
 """
 from __future__ import annotations
@@ -63,6 +63,8 @@ ICONS: dict[str, str] = {
     'people': '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.8"/><path d="M15.5 14.2A5.5 5.5 0 0 1 21.5 20"/>',
     'home': '<path d="M3 11 12 4l9 7M5 10v10h5v-6h4v6h5V10"/>',
     'news': '<path d="M5 4h12v15a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1Z"/><path d="M17 8h3v11a2 2 0 0 1-2 2M8 8h5M8 12h5M8 16h3"/>',
+    'trophy': '<path d="M8 21h8M12 16.5V21M7 3.5h10v5.5a5 5 0 0 1-10 0V3.5Z"/><path d="M7 5.5H4.2a2.8 2.8 0 0 0 3.2 4.3M17 5.5h2.8a2.8 2.8 0 0 1-3.2 4.3"/>',
+    'rednote': '<path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v16H7.5A2.5 2.5 0 0 0 5 20.5v-16Z"/><path d="M5 20.5A2.5 2.5 0 0 0 7.5 23H20v-5"/><path d="M12.5 14.2s-3.3-1.9-3.3-4.1a1.75 1.75 0 0 1 3.3-.9 1.75 1.75 0 0 1 3.3.9c0 2.2-3.3 4.1-3.3 4.1Z"/>',
 }
 
 PILLARS: list[tuple[str, str, str]] = [
@@ -99,8 +101,20 @@ LINKS: list[tuple[str, str, str]] = [
     ('news', 'news', 'News'),
     ('people', 'people', 'People'),
     ('home', 'home', 'Homepage'),
+    ('xhs-lab', 'rednote', '小红书 · OmniAI'),
+    ('xhs-wenqi', 'rednote', '小红书 · 张文祺'),
     ('contact', 'mail', 'Contact'),
 ]
+
+# Column headers for the two-column News section (media coverage | acceptance notices).
+NEWS_HEADERS: list[tuple[str, str, str, str]] = [
+    ('media', 'news', '媒体报道', 'MEDIA COVERAGE'),
+    ('accepted', 'trophy', '喜报', 'ACCEPTED PAPERS'),
+    ('follow', 'rednote', '小红书', 'FOLLOW US'),
+]
+# Festive red and gold for the acceptance column; the media column keeps the brand blue.
+CHEER = {'light': ('#D93A3A', '#E0A100'), 'dark': ('#FF7A72', '#F5C04A')}
+XHS_RED = {'light': '#FF2442', 'dark': '#FF5C70'}
 
 
 def icon(name: str, cx: float, cy: float, size: float, color: str, width: float = 2.0) -> str:
@@ -417,9 +431,49 @@ def ticker(t: Theme) -> str:
                    ''.join(g), defs)
 
 
-def pill(t: Theme, icon_name: str, label: str, solid: bool = False) -> str:
+def news_header(t: Theme, kind: str, icon_name: str, zh: str, en: str) -> str:
+    """Column header: icon tile, Chinese title, small uppercase English label, fading rule."""
+    W, H = 640, 64
+    defs = GlyphDefs(prefix='n')
+    if kind == 'accepted':
+        color, gold = CHEER[t.name]
+    elif kind == 'follow':
+        color, gold = XHS_RED[t.name], ''
+    else:
+        color, gold = (t.brand[0] if t.name == 'light' else t.brand[1]), ''
+    g = [f'<rect x="2" y="8" width="48" height="48" rx="13" fill="{color}" fill-opacity=".12" stroke="{color}" stroke-opacity=".35" stroke-width="1.5"/>',
+         icon(icon_name, 26, 32, 26, color, 2.1)]
+    s1, w1 = text(defs, zh, 66, 43, 30, 800, t.ink)
+    s2, w2 = text(defs, en, 66 + w1 + 16, 42, 15, 700, t.muted, letter_spacing=2.6)
+    g += [s1, s2]
+    x = 66 + w1 + 16 + w2 + 22
+    extra = (f'<linearGradient id="rule" x1="0" x2="1"><stop offset="0" stop-color="{color}" stop-opacity=".55"/>'
+             f'<stop offset="1" stop-color="{color}" stop-opacity="0"/></linearGradient>')
+    g.append(f'<rect x="{x:.1f}" y="35" width="{W - x - 4:.1f}" height="2" rx="1" fill="url(#rule)"/>')
+    css = ''
+    if kind == 'accepted':
+        # Three twinkling four-point sparkles over the rule.
+        css = ('<style>.tw{transform-box:fill-box;transform-origin:center;animation:tw 2.4s ease-in-out infinite}'
+               '@keyframes tw{0%,100%{transform:scale(.45);opacity:.25}50%{transform:scale(1);opacity:1}}'
+               '@media (prefers-reduced-motion: reduce){.tw{animation:none}}</style>')
+        star = 'M0-9C.9-2.6 2.6-.9 9 0 2.6.9.9 2.6 0 9-.9 2.6-2.6.9-9 0-2.6-.9-.9-2.6 0-9Z'
+        for i, (dx, dy, k, c) in enumerate([(40, 22, 1.0, gold), (92, 46, .7, color), (150, 18, .85, gold)]):
+            g.append(f'<g transform="translate({x + dx:.1f} {dy}) scale({k})"><path class="tw" style="animation-delay:{i * .8:.1f}s" d="{star}" fill="{c}"/></g>')
+    else:
+        css = (f'<style>.sw{{animation:sw 4.5s ease-in-out infinite}}'
+               f'@keyframes sw{{0%{{transform:translateX(0);opacity:0}}15%,80%{{opacity:1}}100%{{transform:translateX({W - x - 90:.0f}px);opacity:0}}}}'
+               '@media (prefers-reduced-motion: reduce){.sw{animation:none;opacity:0}}</style>')
+        extra += (f'<linearGradient id="beam" x1="0" x2="1"><stop offset="0" stop-color="{color}" stop-opacity="0"/>'
+                  f'<stop offset=".5" stop-color="{color}"/><stop offset="1" stop-color="{color}" stop-opacity="0"/></linearGradient>')
+        g.append(f'<rect class="sw" x="{x:.1f}" y="34.5" width="80" height="3" rx="1.5" fill="url(#beam)"/>')
+    label = f'{zh} · {en.title()}'
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{label}">'
+            f'<title>{label}</title>{css}<defs>{extra}{defs.render_defs()}</defs>{"".join(g)}</svg>\n')
+
+
+def pill(t: Theme, icon_name: str, label: str, solid: bool = False, color: str = '') -> str:
     defs = GlyphDefs(prefix='p')
-    color = t.brand[0] if t.name == 'light' else t.brand[1]
+    color = color or (t.brand[0] if t.name == 'light' else t.brand[1])
     lw = measure(label, 13, 650)
     W, H = round(36 + lw + 14), 28
     fg = '#FFFFFF' if solid else color
@@ -439,7 +493,9 @@ def main() -> None:
         (OUT / f'divider-{t.name}.svg').write_text(divider(t))
         (OUT / f'ticker-{t.name}.svg').write_text(ticker(t))
         for slug, ic, label in LINKS:
-            (OUT / 'links' / f'{slug}-{t.name}.svg').write_text(pill(t, ic, label, solid=(slug == 'contact')))
+            (OUT / 'links' / f'{slug}-{t.name}.svg').write_text(pill(t, ic, label, solid=(slug == 'contact'), color=XHS_RED[t.name] if slug.startswith('xhs') else ''))
+        for kind, ic, zh, en in NEWS_HEADERS:
+            (OUT / f'news-{kind}-{t.name}.svg').write_text(news_header(t, kind, ic, zh, en))
     for p in sorted(OUT.rglob('*.svg')):
         print(f'{p.stat().st_size / 1024:7.1f} KB  {p.relative_to(OUT.parent.parent)}')
 
