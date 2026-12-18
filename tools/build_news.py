@@ -5,12 +5,13 @@
 
 Every item is drawn as a small window (rounded card with a title bar):
 - one slim 喜报 window: the latest acceptance with its papers as one-line rows,
-  and the earlier acceptances on a timeline;
+  and the earlier acceptances and awards on a timeline;
 - a three-column grid of windows: one per media article, showing a phone
   screenshot of the article (profile/assets/news/shots/<id>.jpg, captured with
   tools/capture_news_shots.cjs). Each window links to the article.
-A collapsed plain-text list below repeats everything with paper, code, and
-project-page links. Graphics go to profile/assets/news/ (light and dark); the
+The plain-text version (喜报 and media lists with paper, code, project-page
+links, and award videos) comes first and is open by default; the cards sit in a
+collapsed block below it. Graphics go to profile/assets/news/ (light and dark); the
 README text between the NEWS markers is replaced. Never hand-edit either.
 """
 from __future__ import annotations
@@ -125,12 +126,12 @@ def hero(t: Theme, data: list[Item]) -> str:
     defs = GlyphDefs(prefix='h')
     extra, frame = window(t, x0, y0, w0, h0, 18, bar, 'H', tint=FESTIVE[t.name], tint_stop='.5')
     g = [frame]
-    s, _ = text(defs, '喜报 · Paper Acceptances', x0 + 80, y0 + 26, 16, 700, t.ink)
+    s, _ = text(defs, '喜报 · Acceptances & Awards', x0 + 80, y0 + 26, 16, 700, t.ink)
     g.append(s)
     s, _ = text(defs, 'ZJU-OmniAI', x0 + w0 - 22, y0 + 26, 14, 600, t.muted, anchor='end')
     g.append(s)
 
-    latest, earlier = data[0], data[1:6]
+    latest, earlier = data[0], data[1:7]
     papers: list[Item] = latest['papers']  # type: ignore[assignment]
     lx, by = x0 + 32, y0 + bar
     pieces = [(300, 22, 8, 4, 20, gold), (352, 50, 6, 6, -15, red), (410, 26, 9, 4, 40, t.directions[0]),
@@ -193,9 +194,9 @@ def hero(t: Theme, data: list[Item]) -> str:
         g.append(f'<rect x="{xs[0]:.1f}" y="{cy - 1}" width="{xs[-1] - xs[0]:.1f}" height="2" fill="{t.card_border}"/>')
         for i, (e, xx) in enumerate(zip(earlier, xs)):
             c = gold if i % 2 else red
-            cnt = len(e['papers'])  # type: ignore[arg-type]
+            cnt = len(e.get('papers', []))  # type: ignore[arg-type]
             g.append(f'<circle cx="{xx:.1f}" cy="{cy}" r="7" fill="{c}" fill-opacity=".18"/><circle cx="{xx:.1f}" cy="{cy}" r="4" fill="{c}"/>')
-            label = f'{e["venue"]} × {cnt}' if cnt > 1 else str(e['venue'])
+            label = str(e.get('label') or (f'{e["venue"]} × {cnt}' if cnt > 1 else e['venue']))
             s, _ = text(defs, label, xx, cy + 27, 15, 750, t.ink, anchor='middle')
             g.append(s)
             s, _ = text(defs, str(e['date']), xx, cy + 44, 12, 600, t.muted, anchor='middle')
@@ -300,15 +301,13 @@ def section(data: dict[str, list[Item]]) -> str:
     acc, media = data['accepted'], data['media']
     latest = acc[0]
     alt_hero = f'喜报：恭喜 {"、".join(str(p["name"]) for p in latest["papers"])} 中稿 {latest["venue"]}'  # type: ignore[union-attr]
-    out = [START, '', '<p align="center">' + picture('assets/news/accepted', alt_hero, FULL) + '</p>', '']
-    cards: list[str] = []
-    for m in media:
-        alt = f'{m["date"]} {m["outlet"]}：{m["title"]}'
-        cards.append('<a href="' + html.escape(str(m['url']), quote=True) + '">' + picture(f'assets/news/{m["id"]}', alt, CELL) + '</a>')
-    rows = [''.join(cards[i:i + 3]) for i in range(0, len(cards), 3)]
-    out += ['<p align="center">' + '<br>'.join(rows) + '</p>', '']
-    out += ['<details>', '<summary><b>文字版</b>：全部喜报与媒体报道（含论文、代码和项目主页链接）</summary>', '', '**🎉 喜报 · Accepted Papers**', '']
+    out = [START, '', '<details open>', '<summary><b>📝 文字版</b>（点击收起）</summary>', '', '**🎉 喜报 · Accepted Papers & Awards**', '']
     for a in acc:
+        if a.get('kind') == 'award':
+            out.append(f'- **{a["date"]}** &nbsp;`{a["venue"]}`&nbsp; 🥈 恭喜 **{a["team"]}** 在 {a["event"]} 「{a["track"]}」中获得**{a["prize"]}**！')
+            if a.get('video'):
+                out += ['', f'  {a["video"]}', '']
+            continue
         ps: list[Item] = a['papers']  # type: ignore[assignment]
         tag = f'{a["venue"]} × {len(ps)}' if len(ps) > 1 else str(a['venue'])
         out.append(f'- **{a["date"]}** &nbsp;`{tag}`&nbsp; 恭喜 {join_zh([paper_md(p) for p in ps])} 中稿 {a["venue"]}！')
@@ -316,7 +315,14 @@ def section(data: dict[str, list[Item]]) -> str:
     for m in media:
         links = [f'[{a}]({u})' for a, u in m.get('extra', [])] + [f'[**{m["project"]}**]({m["repo"]})', f'[项目主页]({m["page"]})']  # type: ignore[union-attr]
         out.append(f'- **{m["date"]}** &nbsp;`{m["outlet"]}`&nbsp; [《{m["title"]}》]({m["url"]}) · ' + ' · '.join(links))
-    out += ['', '</details>', '', END]
+    out += ['', '</details>', '', '<details>', '<summary><b>🖼️ 图文版</b>：喜报与媒体报道卡片（点击展开）</summary>', '',
+            '<p align="center">' + picture('assets/news/accepted', alt_hero, FULL) + '</p>', '']
+    cards: list[str] = []
+    for m in media:
+        alt = f'{m["date"]} {m["outlet"]}：{m["title"]}'
+        cards.append('<a href="' + html.escape(str(m['url']), quote=True) + '">' + picture(f'assets/news/{m["id"]}', alt, CELL) + '</a>')
+    rows = [''.join(cards[i:i + 3]) for i in range(0, len(cards), 3)]
+    out += ['<p align="center">' + '<br>'.join(rows) + '</p>', '', '</details>', '', END]
     return '\n'.join(out)
 
 

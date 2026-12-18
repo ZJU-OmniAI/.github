@@ -1,5 +1,5 @@
 {
-  "_comment": "Source for the News section of profile/README.md. Edit, then run tools/build_news.py (see README.md). Newest first in every list.",
+  "_comment": "Source for the News section of profile/README.md. Edit, then run tools/build_news.py (see README.md). Newest first in every list. An `accepted` entry is either a conference (venue + papers) or an award (kind: award, with event, team, track, prize, a short timeline label, and an optional GitHub video attachment URL).",
   "accepted": [
     {
       "date": "2026.12",
@@ -25,6 +25,17 @@
           "url": "https://github.com/ZJU-OmniAI/ProVisE"
         }
       ]
+    },
+    {
+      "date": "2026.12",
+      "kind": "award",
+      "venue": "超市补货挑战赛 · 亚军",
+      "label": "超市补货赛 亚军",
+      "event": "2026 人形机器人与具身智能实景实训挑战赛",
+      "team": "求是OmniAI队",
+      "prize": "亚军",
+      "track": "超市补货挑战赛",
+      "video": "https://github.com/user-attachments/assets/2eb5120c-b8ec-4d07-abcc-2dd5b5b1dbb9"
     },
     {
       "date": "2026.11",
