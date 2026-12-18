@@ -1,5 +1,5 @@
 {
-  "_comment": "Source for the News section of profile/README.md. Edit, then run tools/build_news.py (see README.md). Newest first in every list. An `accepted` entry is either a conference (venue + papers) or an award (kind: award, with event, team, track, prize, a short timeline label, and an optional GitHub video attachment URL).",
+  "_comment": "Source for the News section of profile/README.md. Edit, then run tools/build_news.py (see README.md). Newest first in every list. An `accepted` entry is either a conference (venue + papers) or an award (kind: award, with event, team, track, prize, a short timeline label, and optional `links` [[text, url], ...] shown after the line).",
   "accepted": [
     {
       "date": "2026.12",
@@ -35,7 +35,12 @@
       "team": "求是OmniAI队",
       "prize": "亚军",
       "track": "超市补货挑战赛",
-      "video": "https://github.com/user-attachments/assets/d6e04cdc-88c7-4b56-9806-f5ba9336c416"
+      "links": [
+        [
+          "📕 小红书",
+          "https://www.xiaohongshu.com/user/profile/60edb5190000000001006e9f/6b256a8d000000001b028372?xsec_token=ABNprbWsalj91pGpoCd60euEQzeBVpFIXAi2w9TQiC4Z0%3D&xsec_source=pc_user"
+        ]
+      ]
     },
     {
       "date": "2026.11",
