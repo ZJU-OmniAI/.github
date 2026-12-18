@@ -6,91 +6,183 @@
       "venue": "ICLR 2027",
       "venue_full": "International Conference on Learning Representations",
       "papers": [
-        {"name": "VLA-Δ", "direction": "01", "desc": "让 VLA 学会物理状态的变化", "url": "https://github.com/ZJU-OmniAI/VLA-Delta"},
-        {"name": "VLA-Hallucination", "direction": "01", "desc": "诊断并缓解 VLA 模型的幻觉失效"},
-        {"name": "ProVisE", "note": "Show, Don't Tell", "direction": "03", "desc": "用生成的画面而非文字评测空间认知", "url": "https://github.com/ZJU-OmniAI/ProVisE"}
+        {
+          "name": "VLA-Δ",
+          "direction": "01",
+          "desc": "让 VLA 学会物理状态的变化",
+          "url": "https://github.com/ZJU-OmniAI/VLA-Delta"
+        },
+        {
+          "name": "VLA-Hallucination",
+          "direction": "01",
+          "desc": "诊断并缓解 VLA 模型的幻觉失效"
+        },
+        {
+          "name": "ProVisE",
+          "note": "Show, Don't Tell",
+          "direction": "03",
+          "desc": "用生成的画面而非文字评测空间认知",
+          "url": "https://github.com/ZJU-OmniAI/ProVisE"
+        }
       ]
     },
     {
       "date": "2026.11",
       "venue": "AAAI 2027",
       "papers": [
-        {"name": "EmbodiedMemory-Bench", "url": "https://github.com/ZJU-OmniAI/Embodied-Omni/tree/main/embodied_memory"},
-        {"name": "Scene-Designer", "url": "https://github.com/ZJU-OmniAI/Scene-Designer"},
-        {"name": "AttriMem"}
+        {
+          "name": "EmbodiedMemory-Bench",
+          "url": "https://github.com/ZJU-OmniAI/Embodied-Omni/tree/main/embodied_memory"
+        },
+        {
+          "name": "Scene-Designer",
+          "url": "https://github.com/ZJU-OmniAI/Scene-Designer"
+        },
+        {
+          "name": "AttriMem"
+        }
       ]
     },
     {
       "date": "2026.09",
       "venue": "NeurIPS 2026",
-      "papers": [{"name": "VLA-Corrector", "url": "https://github.com/ZJU-OmniAI/vla-corrector"}]
+      "papers": [
+        {
+          "name": "VLA-Corrector",
+          "url": "https://github.com/ZJU-OmniAI/vla-corrector"
+        }
+      ]
     },
     {
       "date": "2026.05",
       "venue": "ICML 2026",
-      "papers": [{"name": "MGAP", "url": "https://github.com/ZJU-OmniAI/MGAP"}]
+      "papers": [
+        {
+          "name": "MGAP",
+          "url": "https://github.com/ZJU-OmniAI/MGAP"
+        }
+      ]
     },
     {
       "date": "2026.04",
       "venue": "ACL 2026",
       "papers": [
-        {"name": "Embodied-Reasoner", "note": "Main", "url": "https://github.com/ZJU-OmniAI/Embodied-Omni/tree/main/embodied_reasoner"},
-        {"name": "GFT", "note": "Findings", "url": "https://github.com/ZJU-OmniAI/GFT"}
+        {
+          "name": "Embodied-Reasoner",
+          "note": "Main",
+          "url": "https://github.com/ZJU-OmniAI/Embodied-Omni/tree/main/embodied_reasoner"
+        },
+        {
+          "name": "GFT",
+          "note": "Findings",
+          "url": "https://github.com/ZJU-OmniAI/GFT"
+        }
       ]
     },
     {
       "date": "2025.11",
       "venue": "AAAI 2026",
-      "papers": [{"name": "OMNEX-VL", "url": "https://github.com/ZJU-OmniAI/OMNEX-VL"}]
+      "papers": [
+        {
+          "name": "OMNEX-VL",
+          "url": "https://github.com/ZJU-OmniAI/OMNEX-VL"
+        }
+      ]
     }
   ],
   "media": [
     {
-      "id": "vla-delta-qbitai", "date": "2026.11", "outlet": "量子位",
+      "id": "vla-delta-qbitai",
+      "date": "2026.11",
+      "outlet": "量子位",
       "title": "2B模型拿下98.4%成功率！浙大VLA新成果让机器人学会状态变化",
       "url": "https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw==&mid=2247944089&idx=3&sn=921607acca3d33beb525df750c81272b&chksm=e9251f0e49a96bc5bc031302fd92ceb5984e597eb46cebeb469be0107602844b039915dec49e#rd",
-      "project": "VLA-Δ", "repo": "https://github.com/ZJU-OmniAI/VLA-Delta", "page": "https://zju-omniai.github.io/VLA-Delta/"
+      "project": "VLA-Δ",
+      "repo": "https://github.com/ZJU-OmniAI/VLA-Delta",
+      "page": "https://zju-omniai.github.io/VLA-Delta/"
     },
     {
-      "id": "emem-bench-aiera", "date": "2026.10", "outlet": "新智元",
+      "id": "emem-bench-aiera",
+      "date": "2026.10",
+      "outlet": "新智元",
       "title": "具身智能体长程记忆：看见不等于记住，浙大提出具身记忆基准",
       "url": "https://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652735627&idx=3&sn=2195898b4588173b111e6ffc13732156",
-      "project": "EmbodiedMemory-Bench", "repo": "https://github.com/ZJU-OmniAI/Embodied-Omni/tree/main/embodied_memory", "page": "https://zju-omniai.github.io/Embodied-Omni/EmbodiedMemoryBench/"
+      "project": "EmbodiedMemory-Bench",
+      "repo": "https://github.com/ZJU-OmniAI/Embodied-Omni/tree/main/embodied_memory",
+      "page": "https://zju-omniai.github.io/Embodied-Omni/EmbodiedMemoryBench/"
     },
     {
-      "id": "spatial-interactor-qingke", "date": "2026.10", "outlet": "青稞 AI",
+      "id": "spatial-interactor-qingke",
+      "date": "2026.10",
+      "outlet": "青稞 AI",
       "title": "让大模型从运动和交互中学习空间推理，理解环境变化。浙大团队最新提出Spatial-Interactor",
       "url": "https://www.qingkeai.online/blog/Spatial-Interactor",
-      "project": "Spatial-Interactor", "repo": "https://github.com/ZJU-OmniAI/Spatial-Interactor", "page": "https://zju-omniai.github.io/Spatial-Interactor/"
+      "project": "Spatial-Interactor",
+      "repo": "https://github.com/ZJU-OmniAI/Spatial-Interactor",
+      "page": "https://zju-omniai.github.io/Spatial-Interactor/"
     },
     {
-      "id": "vla-corrector-synced", "date": "2026.09", "outlet": "机器之心",
+      "id": "vla-corrector-synced",
+      "date": "2026.09",
+      "outlet": "机器之心",
       "title": "VLA开环盲区，终于被堵上了：40M Corrector让机器人边做边纠错",
       "url": "https://mp.weixin.qq.com/s/rfSPbtc2_fRpggXeBPPC3Q",
-      "project": "VLA-Corrector", "repo": "https://github.com/ZJU-OmniAI/vla-corrector", "page": "https://zju-omniai.github.io/vla-corrector/"
+      "project": "VLA-Corrector",
+      "repo": "https://github.com/ZJU-OmniAI/vla-corrector",
+      "page": "https://zju-omniai.github.io/vla-corrector/"
     },
     {
-      "id": "embodied-navigator-xinzhiying", "date": "2026.08", "outlet": "新智英",
+      "id": "embodied-navigator-xinzhiying",
+      "date": "2026.08",
+      "outlet": "新智英",
       "title": "浙大&浙江人形提出高效具身导航模型，统一动作、思考、记忆与强化学习！",
       "url": "https://mp.weixin.qq.com/s?__biz=MzE5MTA0NzYxMQ==&mid=2247517546&idx=1&sn=36f6f48ef7b205cf90921a6a0326cc68&chksm=97edfe09f63dfb5ccf46fd2d1e053538b6eadff657e2bc32af7dc1723ccae29ccc05cb0620eb#rd",
-      "project": "Embodied-Navigator", "repo": "https://github.com/ZJU-OmniAI/Embodied-Omni/tree/main/embodied_navigator", "page": "https://zju-omniai.github.io/Embodied-Navigator/"
+      "project": "Embodied-Navigator",
+      "repo": "https://github.com/ZJU-OmniAI/Embodied-Omni/tree/main/embodied_navigator",
+      "page": "https://zju-omniai.github.io/Embodied-Navigator/"
     },
     {
-      "id": "provise-synced", "date": "2026.08", "outlet": "机器之心",
+      "id": "provise-synced",
+      "date": "2026.08",
+      "outlet": "机器之心",
       "title": "让生成式模型「画」出空间智能，而非强迫LLM输出「坐标」! 浙大提出Agentic空间认知评估框架",
       "url": "https://www.jiqizhixin.com/articles/2026-08-08-4",
-      "extra": [["微信原文", "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651049201&idx=3&sn=0d392ccc606293b0469161d091a1d940&chksm=85dcf83ea1bfefa7e91ac9e0132a73729751589a0ef4bfc3e6078a510bda7c0ed3b55d79a251#rd"]],
-      "project": "ProVisE", "repo": "https://github.com/ZJU-OmniAI/ProVisE", "page": "https://zju-omniai.github.io/ProVisE/"
+      "extra": [
+        [
+          "微信原文",
+          "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651049201&idx=3&sn=0d392ccc606293b0469161d091a1d940&chksm=85dcf83ea1bfefa7e91ac9e0132a73729751589a0ef4bfc3e6078a510bda7c0ed3b55d79a251#rd"
+        ]
+      ],
+      "project": "ProVisE",
+      "repo": "https://github.com/ZJU-OmniAI/ProVisE",
+      "page": "https://zju-omniai.github.io/ProVisE/",
+      "shot_url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651049201&idx=3&sn=0d392ccc606293b0469161d091a1d940&chksm=85dcf83ea1bfefa7e91ac9e0132a73729751589a0ef4bfc3e6078a510bda7c0ed3b55d79a251#rd"
     },
     {
-      "id": "vla-corrector-techdaily", "date": "2026.07", "outlet": "具身智能之心",
+      "id": "vla-corrector-techdaily",
+      "date": "2026.07",
+      "outlet": "具身智能之心",
       "title": "40M 补上开环盲区！VLA-Corrector 让 VLA 学会发现并纠错（浙大&达摩院）",
       "url": "https://mp.weixin.qq.com/s?__biz=MzkyMDY0OTc1NA==&mid=2247540637&idx=1&sn=0f177736092e21a930e0d9dc40a2a583",
-      "project": "VLA-Corrector", "repo": "https://github.com/ZJU-OmniAI/vla-corrector", "page": "https://zju-omniai.github.io/vla-corrector/"
+      "project": "VLA-Corrector",
+      "repo": "https://github.com/ZJU-OmniAI/vla-corrector",
+      "page": "https://zju-omniai.github.io/vla-corrector/"
     }
   ],
   "follow": [
-    {"id": "xhs-lab", "name": "OmniAI 实验室", "sub": "小红书号「OmniAI」", "desc": "每日论文解读与团队最新动态", "url": "https://www.xiaohongshu.com/user/profile/68c51ab7000000001901f242"},
-    {"id": "xhs-wenqi", "name": "张文祺", "sub": "小红书号「码农祺的经世致用」", "desc": "个人账号，欢迎关注", "url": "https://www.xiaohongshu.com/user/profile/60edb5190000000001006e9f"}
+    {
+      "id": "xhs-lab",
+      "name": "OmniAI 实验室",
+      "sub": "小红书号「OmniAI」",
+      "desc": "每日论文解读与团队最新动态",
+      "url": "https://www.xiaohongshu.com/user/profile/68c51ab7000000001901f242"
+    },
+    {
+      "id": "xhs-wenqi",
+      "name": "张文祺",
+      "sub": "小红书号「码农祺的经世致用」",
+      "desc": "个人账号，欢迎关注",
+      "url": "https://www.xiaohongshu.com/user/profile/60edb5190000000001006e9f"
+    }
   ]
 }
