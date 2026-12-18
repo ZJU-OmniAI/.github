@@ -10,7 +10,7 @@ Every item is drawn as a small window (rounded card with a title bar):
   screenshot of the article (profile/assets/news/shots/<id>.jpg, captured with
   tools/capture_news_shots.cjs). Each window links to the article.
 The plain-text version (喜报 and media lists with paper, code, project-page
-links, and award videos) comes first and is open by default; the cards sit in a
+links) comes first and is open by default; the cards sit in a
 collapsed block below it. Graphics go to profile/assets/news/ (light and dark); the
 README text between the NEWS markers is replaced. Never hand-edit either.
 """
@@ -304,9 +304,8 @@ def section(data: dict[str, list[Item]]) -> str:
     out = [START, '', '<details open>', '<summary><b>📝 文字版</b>（点击收起）</summary>', '', '**🎉 喜报 · Accepted Papers & Awards**', '']
     for a in acc:
         if a.get('kind') == 'award':
-            out.append(f'- **{a["date"]}** &nbsp;`{a["venue"]}`&nbsp; 🥈 恭喜 **{a["team"]}** 在 {a["event"]} 「{a["track"]}」中获得**{a["prize"]}**！')
-            if a.get('video'):
-                out += ['', f'  {a["video"]}', '']
+            more = ''.join(f' · [{t}]({u})' for t, u in a.get('links', []))  # type: ignore[union-attr]
+            out.append(f'- **{a["date"]}** &nbsp;`{a["venue"]}`&nbsp; 🥈 恭喜 **{a["team"]}** 在 {a["event"]} 「{a["track"]}」中获得**{a["prize"]}**！{more}')
             continue
         ps: list[Item] = a['papers']  # type: ignore[assignment]
         tag = f'{a["venue"]} × {len(ps)}' if len(ps) > 1 else str(a['venue'])
