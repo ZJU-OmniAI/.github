@@ -62,6 +62,7 @@ ICONS: dict[str, str] = {
     'mail': '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/>',
     'people': '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.8"/><path d="M15.5 14.2A5.5 5.5 0 0 1 21.5 20"/>',
     'home': '<path d="M3 11 12 4l9 7M5 10v10h5v-6h4v6h5V10"/>',
+    'pen': '<path d="M4 20h4L19.3 8.7a2.3 2.3 0 0 0-3.3-3.3L4.7 16.7 4 20Z"/><path d="m14.5 7 3.3 3.3"/>',
     'news': '<path d="M5 4h12v15a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1Z"/><path d="M17 8h3v11a2 2 0 0 1-2 2M8 8h5M8 12h5M8 16h3"/>',
     'rednote': '<path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v16H7.5A2.5 2.5 0 0 0 5 20.5v-16Z"/><path d="M5 20.5A2.5 2.5 0 0 0 7.5 23H20v-5"/><path d="M12.5 14.2s-3.3-1.9-3.3-4.1a1.75 1.75 0 0 1 3.3-.9 1.75 1.75 0 0 1 3.3.9c0 2.2-3.3 4.1-3.3 4.1Z"/>',
 }
@@ -98,6 +99,7 @@ LINKS: list[tuple[str, str, str]] = [
     ('repos', 'github', 'All Repositories'),
     ('huggingface', 'cube', 'Hugging Face'),
     ('news', 'news', 'News'),
+    ('blog', 'pen', 'Blog · 博客'),
     ('people', 'people', 'People'),
     ('home', 'home', 'Homepage'),
     ('xhs-lab', 'rednote', '小红书 · OmniAI'),

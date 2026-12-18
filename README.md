@@ -20,10 +20,11 @@ GitHub renders `profile/README.md` from the default branch of the public `ZJU-Om
    - The cards (`图文版`) sit in a collapsed `<details>` after the text version.
    To add news, put a new entry at the top of `accepted` or `media` in `profile/news.json` (media entries need a unique `id`, which names the card files), capture the article screenshot with `node tools/capture_news_shots.cjs /path/to/node_modules/playwright <id>` (saved to `profile/assets/news/shots/<id>.jpg`; `shot_url` overrides the page, e.g. the WeChat copy of a site with pop-ups), and rebuild. WeChat sometimes answers automated browsers with a 环境异常 verification page: the script skips those, and a person opens the article in a normal browser, passes the check, and saves the top of the article at phone width (1170×798 at 3x, starting just above the title) under the same name. Without a screenshot the card shows the title, outlet, and date instead. The grid has three cards per row; a short last row is centered.
    The lab (OmniAI) and Wenqi Zhang (码农祺的经世致用) Xiaohongshu accounts are not in News; they appear as a badge row under the header badges and as footer buttons (`links/xhs-lab-*.svg`, `links/xhs-wenqi-*.svg`).
-3. **Featured Projects**: six cards, each with a 16:9 cover, venue, model/dataset download badges where the project has official releases, a star badge, a one-sentence description, and links.
-4. **Research Map**: the generated overview figure, then one table per research direction. Every row keeps its model downloads, dataset downloads, and GitHub stars badges under the links; projects inside Embodied-Omni show the repository-wide `Embodied-Omni stars`. Reading lists and tools keep their star badges.
-5. **Tools for Research & Work**: research tools, kept separate from papers.
-6. Footer with link buttons.
+3. **Blog · 博客**: the newest post of the lab blog (<https://zju-omniai.github.io/blog/>) as one wide window card (cover, type, tags, title, subtitle, summary, authors), the next three as a row of small cards, older ones as a short text list, then a link to all posts and RSS. The blog itself lives in [`ZJU-OmniAI/zju-omniai.github.io`](https://github.com/ZJU-OmniAI/zju-omniai.github.io) (how to add a post is in its README); its `blog/posts.json` is the only list of posts. After publishing a post there, rebuild this section with `INTER_DIR=... NOTO_SC_DIR=... python3 tools/build_blog.py [path/to/zju-omniai.github.io]` (without the path it reads the published copy from GitHub). Never edit the README text between the `BLOG:START`/`BLOG:END` markers or `profile/assets/blog/` by hand. The blog also has a header badge, a navigation link, and a footer button (`links/blog-*.svg`).
+4. **Featured Projects**: six cards, each with a 16:9 cover, venue, model/dataset download badges where the project has official releases, a star badge, a one-sentence description, and links.
+5. **Research Map**: the generated overview figure, then one table per research direction. Every row keeps its model downloads, dataset downloads, and GitHub stars badges under the links; projects inside Embodied-Omni show the repository-wide `Embodied-Omni stars`. Reading lists and tools keep their star badges.
+6. **Tools for Research & Work**: research tools, kept separate from papers.
+7. Footer with link buttons.
 
 ## Maintaining the profile
 
@@ -45,6 +46,8 @@ NOTO_SC_DIR=.../@fontsource-variable/noto-sans-sc/files \
 python3 tools/build_profile_assets.py
 # News cards and the News section of profile/README.md (same fonts):
 INTER_DIR=... NOTO_SC_DIR=... python3 tools/build_news.py
+# Blog section of profile/README.md (same fonts; reads zju-omniai.github.io/blog/posts.json):
+INTER_DIR=... NOTO_SC_DIR=... python3 tools/build_blog.py path/to/zju-omniai.github.io
 ```
 
 ## Suggested public repository pins
