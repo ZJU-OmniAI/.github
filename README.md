@@ -12,8 +12,11 @@ GitHub renders `profile/README.md` from the default branch of the public `ZJU-Om
 
 ## Page layout
 
-1. Banner, badges (organization stars, followers, and team model/dataset/total Hugging Face downloads), and a one-line introduction.
-2. **News**: media coverage only (no paper releases or acceptance notices). One line per article, newest first: month, the outlet as a code tag, the original article title linked, the project repository, and its project page.
+1. Banner, badges (GitHub, Hugging Face, media, contact; the lab and personal Xiaohongshu accounts; organization stars and followers; team model/dataset/total Hugging Face downloads), and a one-line introduction.
+2. **News**: a two-column table, each column topped by a generated header graphic (`news-media-*.svg`, `news-accepted-*.svg`).
+   - Left, **媒体报道 · Media Coverage**: one entry per article, newest first: month, the outlet as a code tag, the original article title linked, then the project repository and its project page. No paper releases here.
+   - Right, **喜报 · Accepted Papers**: one entry per conference, newest first: announcement month, the venue as a code tag (with `× N` when more than one paper), and the line `恭喜 A、B 和 C 中稿 VENUE！`. Link each work to its repository when one is public; works without a public repository stay plain bold text. List only papers the team chooses to show. Below the list, the **小红书 · Follow Us** block (`news-follow-*.svg`) links the lab account (OmniAI) and Wenqi Zhang's account (码农祺的经世致用).
+   The two Xiaohongshu accounts also appear as a badge row under the header badges and as footer buttons (`links/xhs-lab-*.svg`, `links/xhs-wenqi-*.svg`).
 3. **Featured Projects**: six cards, each with a 16:9 cover, venue, model/dataset download badges where the project has official releases, a star badge, a one-sentence description, and links.
 4. **Research Map**: the generated overview figure, then one table per research direction. Every row keeps its model downloads, dataset downloads, and GitHub stars badges under the links; projects inside Embodied-Omni show the repository-wide `Embodied-Omni stars`. Reading lists and tools keep their star badges.
 5. **Tools for Research & Work**: research tools, kept separate from papers.
@@ -30,7 +33,7 @@ GitHub renders `profile/README.md` from the default branch of the public `ZJU-Om
 
 ## Rebuilding the graphics
 
-Text in the SVGs is converted to outlines so it renders the same for every viewer. The generator uses Inter and Noto Sans SC (both SIL OFL 1.1) from the Fontsource packages `@fontsource-variable/inter` and `@fontsource-variable/noto-sans-sc`:
+The News column headers come from `NEWS_HEADERS` and the footer buttons from `LINKS` in the same script. Text in the SVGs is converted to outlines so it renders the same for every viewer. The generator uses Inter and Noto Sans SC (both SIL OFL 1.1) from the Fontsource packages `@fontsource-variable/inter` and `@fontsource-variable/noto-sans-sc`:
 
 ```sh
 pip install fonttools brotli
@@ -53,4 +56,4 @@ The current world-model entry is a reading resource. GFT studies LLM reasoning p
 
 VLA-Δ (action learning) and VLA-Rolling (efficient action-chunk inference) sit with VLA-Corrector under Embodied Cerebellum. Scene-Designer (agentic 3D scene generation) sits under Spatial Intelligence. DTCA (RL for diffusion language models) sits under Reasoning & RL and links to arXiv 2610.35201.
 
-Source verification date: 2026-11-21. EmbodiedMemory-Bench and Scene-Designer were updated to AAAI 2027 on 2026-12-05 (AAAI-27 main-track notifications went out on 2026-11-30). Project repositories and paper links are provided in the profile next to the corresponding work.
+Source verification date: 2026-11-21. EmbodiedMemory-Bench and Scene-Designer were updated to AAAI 2027 on 2026-12-05 (AAAI-27 main-track notifications went out on 2026-11-30). VLA-Δ and ProVisE (Show, Don't Tell) were updated to ICLR 2027 on 2026-12-19; the 喜报 column was added the same day. Project repositories and paper links are provided in the profile next to the corresponding work.
