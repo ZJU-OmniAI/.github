@@ -92,6 +92,16 @@
   ],
   "media": [
     {
+      "id": "vla-rolling-vln",
+      "date": "2026.12",
+      "outlet": "视觉语言导航",
+      "title": "让未执行的动作预测接着用！VLA-Rolling复用动作块实现推理加速",
+      "url": "https://mp.weixin.qq.com/s/ThlkBMml0h70msyQZf8HNA",
+      "project": "VLA-Rolling",
+      "repo": "https://github.com/ZJU-OmniAI/VLA-Rolling",
+      "page": "https://chenbao123ww.github.io/VLA-Rolling/"
+    },
+    {
       "id": "vla-delta-qbitai",
       "date": "2026.11",
       "outlet": "量子位",
@@ -167,22 +177,6 @@
       "project": "VLA-Corrector",
       "repo": "https://github.com/ZJU-OmniAI/vla-corrector",
       "page": "https://zju-omniai.github.io/vla-corrector/"
-    }
-  ],
-  "follow": [
-    {
-      "id": "xhs-lab",
-      "name": "OmniAI 实验室",
-      "sub": "小红书号「OmniAI」",
-      "desc": "每日论文解读与团队最新动态",
-      "url": "https://www.xiaohongshu.com/user/profile/68c51ab7000000001901f242"
-    },
-    {
-      "id": "xhs-wenqi",
-      "name": "张文祺",
-      "sub": "小红书号「码农祺的经世致用」",
-      "desc": "个人账号，欢迎关注",
-      "url": "https://www.xiaohongshu.com/user/profile/60edb5190000000001006e9f"
     }
   ]
 }

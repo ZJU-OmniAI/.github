@@ -8,8 +8,7 @@ Every item is drawn as a small window (rounded card with a title bar):
   and the earlier acceptances on a timeline;
 - a three-column grid of windows: one per media article, showing a phone
   screenshot of the article (profile/assets/news/shots/<id>.jpg, captured with
-  tools/capture_news_shots.cjs), then one per Xiaohongshu account. Each window
-  links to the article or account.
+  tools/capture_news_shots.cjs). Each window links to the article.
 A collapsed plain-text list below repeats everything with paper, code, and
 project-page links. Graphics go to profile/assets/news/ (light and dark); the
 README text between the NEWS markers is replaced. Never hand-edit either.
@@ -25,7 +24,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from build_profile_assets import DARK, DIRECTIONS, LIGHT, XHS_RED, Theme, icon
+from build_profile_assets import DARK, DIRECTIONS, LIGHT, Theme, icon
 from svgtext import GlyphDefs, measure, text, text_baked
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -280,40 +279,6 @@ def media_card(t: Theme, m: Item) -> str:
     return svg(CW, CH, f'{m["date"]} {m["outlet"]}：{m["title"]}（{m["project"]}）', defs, extra, ''.join(g))
 
 
-def follow_card(t: Theme, f: Item) -> str:
-    defs = GlyphDefs(prefix='f')
-    red = XHS_RED[t.name]
-    extra, g, x0, y0, w0, h0 = card_frame(t, 'F', '小红书', 'FOLLOW', red, defs, right_spacing=2)
-    sx, sy = x0 + (w0 - SHOT_W) / 2, y0 + 40 + 10
-    extra += (f'<clipPath id="panel"><rect x="{sx}" y="{sy}" width="{SHOT_W}" height="{SHOT_H}" rx="10"/></clipPath>'
-              f'<linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4D63"/>'
-              f'<stop offset="1" stop-color="#E5142F"/></linearGradient>'
-              f'<pattern id="dotp" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#FFFFFF" fill-opacity=".18"/></pattern>')
-    g.append(f'<rect x="{sx}" y="{sy}" width="{SHOT_W}" height="{SHOT_H}" fill="url(#red)" clip-path="url(#panel)"/>')
-    g.append(f'<rect x="{sx}" y="{sy}" width="{SHOT_W}" height="{SHOT_H}" fill="url(#dotp)" clip-path="url(#panel)"/>')
-    g.append(f'<circle cx="{sx + SHOT_W - 40}" cy="{sy + 40}" r="120" fill="#FFFFFF" fill-opacity=".08" clip-path="url(#panel)"/>')
-    cx, cy = sx + SHOT_W / 2, sy + 92
-    g.append(f'<circle class="pl" cx="{cx}" cy="{cy}" r="46" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>')
-    g.append(f'<circle cx="{cx}" cy="{cy}" r="46" fill="#FFFFFF" fill-opacity=".16"/>')
-    g.append(icon('rednote', cx, cy, 44, '#FFFFFF', 2.3))
-    s, _ = text(defs, str(f['name']), cx, sy + 186, 30, 800, '#FFFFFF', anchor='middle')
-    g.append(s)
-    s, _ = text(defs, str(f['sub']), cx, sy + 220, 17, 600, '#FFFFFF', anchor='middle', opacity=.88)
-    g.append(s)
-    s, _ = text(defs, str(f['desc']), cx, sy + 262, 16, 500, '#FFFFFF', anchor='middle', opacity=.8)
-    g.append(s)
-    fy = sy + SHOT_H + 14
-    ps, _ = pill(defs, '小红书 · 关注我们', x0 + 18, fy, 14, red, 28)
-    g.append(ps)
-    s, _ = text(defs, '去关注', x0 + w0 - 40, fy + 19, 15, 700, red, anchor='end')
-    g.append(s)
-    g.append(f'<path d="M{x0 + w0 - 34:.1f} {fy + 14}h13m-5-5 5 5-5 5" fill="none" stroke="{red}" stroke-width="2" '
-             f'stroke-linecap="round" stroke-linejoin="round"/>')
-    css = ('.pl{transform-box:fill-box;transform-origin:center;animation:pl 3s ease-out infinite}'
-           '@keyframes pl{0%{transform:scale(1);opacity:.85}70%,100%{transform:scale(1.4);opacity:0}}')
-    return svg(CW, CH, f'小红书：{f["name"]}（{f["sub"]}）', defs, extra, ''.join(g), css)
-
-
 # ----------------------------------------------------------------- README
 
 def picture(path: str, alt: str, attrs: str) -> str:
@@ -332,7 +297,7 @@ def join_zh(parts: list[str]) -> str:
 
 
 def section(data: dict[str, list[Item]]) -> str:
-    acc, media, follow = data['accepted'], data['media'], data['follow']
+    acc, media = data['accepted'], data['media']
     latest = acc[0]
     alt_hero = f'喜报：恭喜 {"、".join(str(p["name"]) for p in latest["papers"])} 中稿 {latest["venue"]}'  # type: ignore[union-attr]
     out = [START, '', '<p align="center">' + picture('assets/news/accepted', alt_hero, FULL) + '</p>', '']
@@ -340,9 +305,6 @@ def section(data: dict[str, list[Item]]) -> str:
     for m in media:
         alt = f'{m["date"]} {m["outlet"]}：{m["title"]}'
         cards.append('<a href="' + html.escape(str(m['url']), quote=True) + '">' + picture(f'assets/news/{m["id"]}', alt, CELL) + '</a>')
-    for f in follow:
-        alt = f'小红书：{f["name"]}（{f["sub"]}）'
-        cards.append('<a href="' + str(f['url']) + '">' + picture(f'assets/news/{f["id"]}', alt, CELL) + '</a>')
     rows = [''.join(cards[i:i + 3]) for i in range(0, len(cards), 3)]
     out += ['<p align="center">' + '<br>'.join(rows) + '</p>', '']
     out += ['<details>', '<summary><b>文字版</b>：全部喜报与媒体报道（含论文、代码和项目主页链接）</summary>', '', '**🎉 喜报 · Accepted Papers**', '']
@@ -354,9 +316,6 @@ def section(data: dict[str, list[Item]]) -> str:
     for m in media:
         links = [f'[{a}]({u})' for a, u in m.get('extra', [])] + [f'[**{m["project"]}**]({m["repo"]})', f'[项目主页]({m["page"]})']  # type: ignore[union-attr]
         out.append(f'- **{m["date"]}** &nbsp;`{m["outlet"]}`&nbsp; [《{m["title"]}》]({m["url"]}) · ' + ' · '.join(links))
-    out += ['', '**📕 小红书 · Xiaohongshu**', '']
-    for f in follow:
-        out.append(f'- [{f["name"]}]({f["url"]})：{f["sub"]}')
     out += ['', '</details>', '', END]
     return '\n'.join(out)
 
@@ -369,8 +328,6 @@ def main() -> None:
         files = {f'accepted-{t.name}.svg': hero(t, data['accepted'])}
         for m in data['media']:
             files[f'{m["id"]}-{t.name}.svg'] = media_card(t, m)
-        for f in data['follow']:
-            files[f'{f["id"]}-{t.name}.svg'] = follow_card(t, f)
         for name, content in files.items():
             (OUT / name).write_text(content)
             keep.add(name)
