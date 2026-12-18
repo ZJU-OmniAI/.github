@@ -66,7 +66,7 @@
 - **2026.12** &nbsp;`ICLR 2027 × 3`&nbsp; 恭喜 [**VLA-Δ**](https://github.com/ZJU-OmniAI/VLA-Delta)、**VLA-Hallucination** 和 [**ProVisE**](https://github.com/ZJU-OmniAI/ProVisE)（Show, Don't Tell） 中稿 ICLR 2027！
 - **2026.12** &nbsp;`超市补货挑战赛 · 亚军`&nbsp; 🥈 恭喜 **求是OmniAI队** 在 2026 人形机器人与具身智能实景实训挑战赛 「超市补货挑战赛」中获得**亚军**！
 
-  https://github.com/user-attachments/assets/2eb5120c-b8ec-4d07-abcc-2dd5b5b1dbb9
+  https://github.com/user-attachments/assets/d6e04cdc-88c7-4b56-9806-f5ba9336c416
 
 - **2026.11** &nbsp;`AAAI 2027 × 3`&nbsp; 恭喜 [**EmbodiedMemory-Bench**](https://github.com/ZJU-OmniAI/Embodied-Omni/tree/main/embodied_memory)、[**Scene-Designer**](https://github.com/ZJU-OmniAI/Scene-Designer) 和 **AttriMem** 中稿 AAAI 2027！
 - **2026.09** &nbsp;`NeurIPS 2026`&nbsp; 恭喜 [**VLA-Corrector**](https://github.com/ZJU-OmniAI/vla-corrector) 中稿 NeurIPS 2026！
