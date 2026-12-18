@@ -4,20 +4,26 @@
     INTER_DIR=... NOTO_SC_DIR=... python3 tools/build_news.py
 
 Every item is drawn as a small window (rounded card with a title bar):
-- one wide 喜报 window: the latest acceptance in large type with its papers as
-  tiles, and the earlier acceptances on a timeline along the bottom;
-- a three-column grid of windows: one per media article, then one per
-  Xiaohongshu account. Each window links to the article or account.
+- one slim 喜报 window: the latest acceptance with its papers as one-line rows,
+  and the earlier acceptances on a timeline;
+- a three-column grid of windows: one per media article, showing a phone
+  screenshot of the article (profile/assets/news/shots/<id>.jpg, captured with
+  tools/capture_news_shots.cjs), then one per Xiaohongshu account. Each window
+  links to the article or account.
 A collapsed plain-text list below repeats everything with paper, code, and
 project-page links. Graphics go to profile/assets/news/ (light and dark); the
 README text between the NEWS markers is replaced. Never hand-edit either.
 """
 from __future__ import annotations
 
+import base64
 import html
+import io
 import json
 import re
 from pathlib import Path
+
+from PIL import Image
 
 from build_profile_assets import DARK, DIRECTIONS, LIGHT, XHS_RED, Theme, icon
 from svgtext import GlyphDefs, measure, text, text_baked
@@ -113,124 +119,163 @@ def pill(defs: GlyphDefs, label: str, x: float, y: float, size: float, color: st
 # ----------------------------------------------------------------- 喜报 window
 
 def hero(t: Theme, data: list[Item]) -> str:
-    W, H, M = 1200, 440, 12
-    x0, y0, w0, h0, bar = M, M, W - 2 * M, H - 2 * M, 50
+    """Slim strip: latest venue on the left, its papers as one-line rows, earlier venues as a timeline."""
+    W, H, M = 1200, 304, 12
+    x0, y0, w0, h0, bar = M, M, W - 2 * M, H - 2 * M, 40
     red, gold = CHEER[t.name]
     defs = GlyphDefs(prefix='h')
-    extra, frame = window(t, x0, y0, w0, h0, 22, bar, 'H', tint=FESTIVE[t.name])
+    extra, frame = window(t, x0, y0, w0, h0, 18, bar, 'H', tint=FESTIVE[t.name], tint_stop='.5')
     g = [frame]
-    s, _ = text(defs, '喜报 · Paper Acceptances', x0 + 98, y0 + 32, 19, 700, t.ink)
+    s, _ = text(defs, '喜报 · Paper Acceptances', x0 + 80, y0 + 26, 16, 700, t.ink)
     g.append(s)
-    s, _ = text(defs, 'ZJU-OmniAI', x0 + w0 - 26, y0 + 32, 16, 600, t.muted, anchor='end')
+    s, _ = text(defs, 'ZJU-OmniAI', x0 + w0 - 22, y0 + 26, 14, 600, t.muted, anchor='end')
     g.append(s)
 
     latest, earlier = data[0], data[1:6]
     papers: list[Item] = latest['papers']  # type: ignore[assignment]
-    lx = x0 + 40
-    # Confetti behind the headline.
-    pieces = [(330, 96, 10, 5, 20, gold), (392, 132, 8, 8, -15, red), (470, 92, 12, 5, 40, t.directions[0]),
-              (520, 150, 7, 7, 10, gold), (440, 206, 10, 4, -35, t.directions[2]), (548, 236, 9, 5, 25, red),
-              (360, 252, 8, 8, 45, gold), (500, 286, 11, 4, -20, t.directions[1]), (282, 300, 7, 7, 15, red),
-              (566, 104, 6, 6, 30, t.directions[3])]
+    lx, by = x0 + 32, y0 + bar
+    pieces = [(300, 22, 8, 4, 20, gold), (352, 50, 6, 6, -15, red), (410, 26, 9, 4, 40, t.directions[0]),
+              (440, 78, 6, 6, 10, gold), (380, 104, 8, 3, -35, t.directions[2]), (330, 128, 6, 4, 25, red)]
     for k, (cx, cy, pw, ph, rot, c) in enumerate(pieces):
-        g.append(f'<g transform="translate({x0 + cx} {y0 + cy}) rotate({rot})"><rect class="cf" style="animation-delay:{k * .37:.2f}s" '
-                 f'x="{-pw / 2}" y="{-ph / 2}" width="{pw}" height="{ph}" rx="1.5" fill="{c}" fill-opacity=".85"/></g>')
-    s, _ = text(defs, f'LATEST · {latest["date"]}', lx, y0 + 100, 15, 700, red, letter_spacing=2.6)
+        g.append(f'<g transform="translate({x0 + cx} {by + cy}) rotate({rot})"><rect class="cf" style="animation-delay:{k * .45:.2f}s" '
+                 f'x="{-pw / 2}" y="{-ph / 2}" width="{pw}" height="{ph}" rx="1.2" fill="{c}" fill-opacity=".85"/></g>')
+    s, _ = text(defs, f'LATEST · {latest["date"]}', lx, by + 34, 13, 700, red, letter_spacing=2.2)
     g.append(s)
-    extra += (f'<linearGradient id="vg" gradientUnits="userSpaceOnUse" x1="{lx}" y1="0" x2="{lx + 420}" y2="0">'
+    extra += (f'<linearGradient id="vg" gradientUnits="userSpaceOnUse" x1="{lx}" y1="0" x2="{lx + 280}" y2="0">'
               f'<stop offset="0" stop-color="{red}"/><stop offset="1" stop-color="{gold}"/></linearGradient>')
     venue = str(latest['venue'])
-    vsize = 80
-    while measure(venue, vsize, 850) > 470:
+    vsize = 50
+    while measure(venue, vsize, 850) > 300:
         vsize -= 2
-    s, _ = text_baked(venue, lx - 3, y0 + 182, vsize, 850, 'url(#vg)', letter_spacing=-1.5)
+    s, _ = text_baked(venue, lx - 2, by + 90, vsize, 850, 'url(#vg)', letter_spacing=-1)
     g.append(s)
     n = len(papers)
-    s1, w1 = text(defs, '恭喜 ', lx, y0 + 236, 28, 700, t.ink)
-    s2, w2 = text(defs, str(n), lx + w1, y0 + 238, 36, 850, red)
-    s3, _ = text(defs, f' 篇论文中稿！' if n > 1 else ' 篇论文中稿！', lx + w1 + w2, y0 + 236, 28, 700, t.ink)
+    s1, w1 = text(defs, '恭喜 ', lx, by + 126, 20, 700, t.ink)
+    s2, w2 = text(defs, str(n), lx + w1, by + 127, 25, 850, red)
+    s3, _ = text(defs, ' 篇论文中稿！', lx + w1 + w2, by + 126, 20, 700, t.ink)
     g += [s1, s2, s3]
-    if latest.get('venue_full'):
-        s, _ = text(defs, str(latest['venue_full']), lx, y0 + 270, 15, 500, t.muted)
-        g.append(s)
 
-    # Paper tiles.
-    tx, tw, top, room, gap = x0 + 590, w0 - 590 - 30, y0 + bar + 22, 226, 12
-    th = min(68.0, (room - gap * (n - 1)) / max(n, 1))
-    ty = top + (room - (th * n + gap * (n - 1))) / 2
+    # One row per paper.
+    tx, tw, rh, gap = x0 + 470, w0 - 470 - 24, 36.0, 8.0
+    room = 3 * rh + 2 * gap
+    rh = min(rh, (room - gap * (n - 1)) / max(n, 1))
+    ty = by + 16 + (room - (rh * n + gap * (n - 1))) / 2
     for k, p in enumerate(papers):
         di, dzh = direction_of(str(p['name']), p.get('direction'))
         c = accent(t, di)
-        yy = ty + k * (th + gap)
-        uid = f'T{k}'
-        extra += f'<clipPath id="c{uid}"><rect x="{tx}" y="{yy:.1f}" width="{tw}" height="{th:.1f}" rx="12"/></clipPath>'
-        g.append(f'<rect x="{tx}" y="{yy:.1f}" width="{tw}" height="{th:.1f}" rx="12" fill="{TILE[t.name]}" stroke="{t.card_border}" stroke-width="1.2"/>')
-        g.append(f'<rect x="{tx}" y="{yy:.1f}" width="6" height="{th:.1f}" fill="{c}" clip-path="url(#c{uid})"/>')
-        s, wn = text(defs, str(p['name']), tx + 24, yy + th * .44, 22, 800, t.ink)
+        yy = ty + k * (rh + gap)
+        extra += f'<clipPath id="cT{k}"><rect x="{tx}" y="{yy:.1f}" width="{tw}" height="{rh:.1f}" rx="9"/></clipPath>'
+        g.append(f'<rect x="{tx}" y="{yy:.1f}" width="{tw}" height="{rh:.1f}" rx="9" fill="{TILE[t.name]}" stroke="{t.card_border}" stroke-width="1.1"/>')
+        g.append(f'<rect x="{tx}" y="{yy:.1f}" width="5" height="{rh:.1f}" fill="{c}" clip-path="url(#cT{k})"/>')
+        base = yy + rh / 2 + 6
+        s, wn = text(defs, str(p['name']), tx + 18, base, 17, 800, t.ink)
         g.append(s)
+        x = tx + 18 + wn
         if p.get('note'):
-            s, _ = text(defs, f'  {p["note"]}', tx + 24 + wn, yy + th * .44, 15, 600, t.muted)
+            s, wq = text(defs, f'  {p["note"]}', x, base - .5, 13, 600, t.muted)
             g.append(s)
-        desc = f'{dzh} · {p["desc"]}' if dzh and p.get('desc') else str(p.get('desc', dzh))
-        s, _ = text(defs, desc, tx + 24, yy + th * .78, 16, 500, t.body)
-        g.append(s)
-        ps, pw_ = pill(defs, '中稿', 0, 0, 14, red, 26)
-        g.append(f'<g transform="translate({tx + tw - pw_ - 16:.1f} {yy + th / 2 - 13:.1f})">{ps}</g>')
+            x += wq
+        desc = str(p.get('desc', ''))
+        if desc:
+            s, _ = text(defs, f'   {desc}', x, base - .5, 14, 500, t.body)
+            g.append(s)
+        ps, pw_ = pill(defs, '中稿', 0, 0, 12, red, 22)
+        g.append(f'<g transform="translate({tx + tw - pw_ - 10:.1f} {yy + rh / 2 - 11:.1f})">{ps}</g>')
 
-    # Timeline of earlier acceptances.
-    ly = y0 + 318
-    g.append(f'<rect x="{x0 + 30}" y="{ly}" width="{w0 - 60}" height="1" fill="{t.card_border}"/>')
-    s, _ = text(defs, '往期喜报', lx, ly + 52, 16, 700, t.muted, letter_spacing=1)
+    # Earlier acceptances.
+    ly = by + 152
+    g.append(f'<rect x="{x0 + 24}" y="{ly}" width="{w0 - 48}" height="1" fill="{t.card_border}"/>')
+    s, _ = text(defs, '往期喜报', lx, ly + 47, 14, 700, t.muted, letter_spacing=1)
     g.append(s)
     k = len(earlier)
     if k:
-        xa, xb, cy = x0 + 250, x0 + w0 - 110, ly + 38
-        xs = [xa + (xb - xa) * i / max(k - 1, 1) for i in range(k)] if k > 1 else [(xa + xb) / 2]
+        xa, xb, cy = x0 + 220, x0 + w0 - 100, ly + 26
+        xs = [xa + (xb - xa) * i / (k - 1) for i in range(k)] if k > 1 else [(xa + xb) / 2]
         g.append(f'<rect x="{xs[0]:.1f}" y="{cy - 1}" width="{xs[-1] - xs[0]:.1f}" height="2" fill="{t.card_border}"/>')
         for i, (e, xx) in enumerate(zip(earlier, xs)):
             c = gold if i % 2 else red
             cnt = len(e['papers'])  # type: ignore[arg-type]
-            g.append(f'<circle cx="{xx:.1f}" cy="{cy}" r="9" fill="{c}" fill-opacity=".18"/><circle cx="{xx:.1f}" cy="{cy}" r="5" fill="{c}"/>')
+            g.append(f'<circle cx="{xx:.1f}" cy="{cy}" r="7" fill="{c}" fill-opacity=".18"/><circle cx="{xx:.1f}" cy="{cy}" r="4" fill="{c}"/>')
             label = f'{e["venue"]} × {cnt}' if cnt > 1 else str(e['venue'])
-            s, _ = text(defs, label, xx, cy + 34, 18, 750, t.ink, anchor='middle')
+            s, _ = text(defs, label, xx, cy + 27, 15, 750, t.ink, anchor='middle')
             g.append(s)
-            s, _ = text(defs, str(e['date']), xx, cy + 54, 14, 600, t.muted, anchor='middle')
+            s, _ = text(defs, str(e['date']), xx, cy + 44, 12, 600, t.muted, anchor='middle')
             g.append(s)
     css = ('.cf{transform-box:fill-box;transform-origin:center;animation:cf 3.6s ease-in-out infinite}'
-           '@keyframes cf{0%,100%{transform:translateY(0) rotate(0);opacity:.9}50%{transform:translateY(7px) rotate(28deg);opacity:.45}}')
+           '@keyframes cf{0%,100%{transform:translateY(0) rotate(0);opacity:.9}50%{transform:translateY(5px) rotate(28deg);opacity:.45}}')
     names = '、'.join(str(p['name']) for p in papers)
     return svg(W, H, f'喜报：恭喜 {names} 中稿 {venue}', defs, extra, ''.join(g), css)
 
 
 # ----------------------------------------------------------------- grid windows
 
-CW, CH, CM = 480, 272, 8
+CW, CH, CM = 480, 418, 8
+SHOT_W, SHOT_H = 440, 300
+SHOTS = OUT / 'shots'
 # Faint corner mark per research direction (same order as DIRECTIONS).
 DIR_ICON = ('act', 'reason', 'perceive', 'perceive', 'reason', 'remember')
+
+
+def shot_uri(item_id: str) -> str:
+    """The article screenshot, cropped to the card's 22:15 frame, as a JPEG data URI ('' if none)."""
+    path = SHOTS / f'{item_id}.jpg'
+    if not path.exists():
+        return ''
+    im = Image.open(path).convert('RGB')
+    w = im.width
+    h = round(w * SHOT_H / SHOT_W)
+    im = im.crop((0, 0, w, min(h, im.height)))
+    im = im.resize((SHOT_W * 2, round(im.height * SHOT_W * 2 / w)), Image.LANCZOS)
+    buf = io.BytesIO()
+    im.save(buf, 'JPEG', quality=78, optimize=True, progressive=True)
+    return 'data:image/jpeg;base64,' + base64.b64encode(buf.getvalue()).decode()
+
+
+def card_frame(t: Theme, uid: str, left: str, right: str, right_color: str, defs: GlyphDefs,
+               right_spacing: float = 0) -> tuple[str, list[str], float, float, float, float]:
+    x0, y0, w0, h0, bar = CM, CM, CW - 2 * CM, CH - 2 * CM, 40
+    extra, frame = window(t, x0, y0, w0, h0, 16, bar, uid)
+    g = [frame]
+    s, _ = text(defs, left, x0 + 70, y0 + 26, 17, 700, t.ink)
+    g.append(s)
+    s, _ = text(defs, right, x0 + w0 - 18, y0 + 26, 15 if not right_spacing else 13, 600 if not right_spacing else 700,
+                right_color, anchor='end', letter_spacing=right_spacing)
+    g.append(s)
+    return extra, g, x0, y0, w0, h0
 
 
 def media_card(t: Theme, m: Item) -> str:
     defs = GlyphDefs(prefix='m')
     di, dzh = direction_of(str(m['project']))
     c = accent(t, di)
-    x0, y0, w0, h0, bar = CM, CM, CW - 2 * CM, CH - 2 * CM, 40
-    extra, frame = window(t, x0, y0, w0, h0, 16, bar, 'M')
-    extra += (f'<radialGradient id="gl"><stop offset="0" stop-color="{c}" stop-opacity=".16"/>'
-              f'<stop offset="1" stop-color="{c}" stop-opacity="0"/></radialGradient>')
-    g = [frame, f'<circle cx="{x0 + w0 - 40}" cy="{y0 + bar + 40}" r="150" fill="url(#gl)" clip-path="url(#winM)"/>']
-    s, _ = text(defs, str(m['outlet']), x0 + 70, y0 + 26, 17, 700, t.ink)
-    g.append(s)
-    s, _ = text(defs, str(m['date']), x0 + w0 - 18, y0 + 26, 15, 600, t.muted, anchor='end')
-    g.append(s)
-    ps, _ = pill(defs, f'{m["project"]} · {dzh}' if dzh else str(m['project']), x0 + 18, y0 + 56, 15, c, 30)
-    g.append(ps)
-    for i, line in enumerate(wrap(str(m['title']), 24, 750, w0 - 40, 3)):
-        s, _ = text(defs, line, x0 + 18, y0 + 124 + i * 35, 24, 750, t.ink)
+    extra, g, x0, y0, w0, h0 = card_frame(t, 'M', str(m['outlet']), str(m['date']), t.muted, defs)
+    sx, sy = x0 + (w0 - SHOT_W) / 2, y0 + 40 + 10
+    uri = shot_uri(str(m['id']))
+    extra += (f'<clipPath id="shot"><rect x="{sx}" y="{sy}" width="{SHOT_W}" height="{SHOT_H}" rx="10"/></clipPath>'
+              f'<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".72" stop-color="{t.card}" stop-opacity="0"/>'
+              f'<stop offset="1" stop-color="{t.card}" stop-opacity=".92"/></linearGradient>')
+    if uri:
+        dim = ' opacity=".93"' if t.name == 'dark' else ''
+        g.append(f'<image href="{uri}" x="{sx}" y="{sy}" width="{SHOT_W}" height="{SHOT_H}" preserveAspectRatio="xMidYMin slice" '
+                 f'clip-path="url(#shot)"{dim}/>')
+    else:
+        # No screenshot yet: a plain article header (outlet, date, title), drawn, not imitated.
+        g.append(f'<rect x="{sx}" y="{sy}" width="{SHOT_W}" height="{SHOT_H}" rx="10" fill="#FFFFFF"/>')
+        for i, line in enumerate(wrap(str(m['title']), 25, 700, SHOT_W - 44, 3)):
+            s, _ = text(defs, line, sx + 22, sy + 46 + i * 36, 25, 700, '#1A1A1A')
+            g.append(s)
+        s, _ = text(defs, f'{m["outlet"]}  ·  {m["date"]}', sx + 22, sy + 46 + 3 * 36 + 8, 16, 600, '#576B95')
         g.append(s)
-    g.append(f'<g opacity=".16">{icon(DIR_ICON[di], x0 + w0 - 50, y0 + h0 - 50, 58, c, 2.4)}</g>')
-    s, w = text(defs, '阅读原文', x0 + 18, y0 + h0 - 22, 16, 700, c)
+        for i, wl in enumerate((.92, .86, .9, .6)):
+            g.append(f'<rect x="{sx + 22}" y="{sy + 190 + i * 22}" width="{(SHOT_W - 44) * wl:.0f}" height="9" rx="4.5" fill="#E9ECF1"/>')
+    g.append(f'<rect x="{sx}" y="{sy}" width="{SHOT_W}" height="{SHOT_H}" fill="url(#fade)" clip-path="url(#shot)"/>')
+    g.append(f'<rect x="{sx + .5}" y="{sy + .5}" width="{SHOT_W - 1}" height="{SHOT_H - 1}" rx="9.5" fill="none" stroke="{t.card_border}"/>')
+    fy = sy + SHOT_H + 14
+    ps, _ = pill(defs, f'{m["project"]} · {dzh}' if dzh else str(m['project']), x0 + 18, fy, 14, c, 28)
+    g.append(ps)
+    s, w = text(defs, '阅读原文', x0 + w0 - 40, fy + 19, 15, 700, c, anchor='end')
     g.append(s)
-    g.append(f'<path d="M{x0 + 26 + w:.1f} {y0 + h0 - 27.5}h14m-5-5 5 5-5 5" fill="none" stroke="{c}" stroke-width="2" '
+    g.append(f'<path d="M{x0 + w0 - 34:.1f} {fy + 14}h13m-5-5 5 5-5 5" fill="none" stroke="{c}" stroke-width="2" '
              f'stroke-linecap="round" stroke-linejoin="round"/>')
     return svg(CW, CH, f'{m["date"]} {m["outlet"]}：{m["title"]}（{m["project"]}）', defs, extra, ''.join(g))
 
@@ -238,30 +283,34 @@ def media_card(t: Theme, m: Item) -> str:
 def follow_card(t: Theme, f: Item) -> str:
     defs = GlyphDefs(prefix='f')
     red = XHS_RED[t.name]
-    x0, y0, w0, h0, bar = CM, CM, CW - 2 * CM, CH - 2 * CM, 40
-    extra, frame = window(t, x0, y0, w0, h0, 16, bar, 'F', tint=FESTIVE[t.name], tint_stop='.8')
-    g = [frame]
-    s, _ = text(defs, '小红书', x0 + 70, y0 + 26, 17, 700, t.ink)
+    extra, g, x0, y0, w0, h0 = card_frame(t, 'F', '小红书', 'FOLLOW', red, defs, right_spacing=2)
+    sx, sy = x0 + (w0 - SHOT_W) / 2, y0 + 40 + 10
+    extra += (f'<clipPath id="panel"><rect x="{sx}" y="{sy}" width="{SHOT_W}" height="{SHOT_H}" rx="10"/></clipPath>'
+              f'<linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4D63"/>'
+              f'<stop offset="1" stop-color="#E5142F"/></linearGradient>'
+              f'<pattern id="dotp" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#FFFFFF" fill-opacity=".18"/></pattern>')
+    g.append(f'<rect x="{sx}" y="{sy}" width="{SHOT_W}" height="{SHOT_H}" fill="url(#red)" clip-path="url(#panel)"/>')
+    g.append(f'<rect x="{sx}" y="{sy}" width="{SHOT_W}" height="{SHOT_H}" fill="url(#dotp)" clip-path="url(#panel)"/>')
+    g.append(f'<circle cx="{sx + SHOT_W - 40}" cy="{sy + 40}" r="120" fill="#FFFFFF" fill-opacity=".08" clip-path="url(#panel)"/>')
+    cx, cy = sx + SHOT_W / 2, sy + 92
+    g.append(f'<circle class="pl" cx="{cx}" cy="{cy}" r="46" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>')
+    g.append(f'<circle cx="{cx}" cy="{cy}" r="46" fill="#FFFFFF" fill-opacity=".16"/>')
+    g.append(icon('rednote', cx, cy, 44, '#FFFFFF', 2.3))
+    s, _ = text(defs, str(f['name']), cx, sy + 186, 30, 800, '#FFFFFF', anchor='middle')
     g.append(s)
-    s, _ = text(defs, 'FOLLOW', x0 + w0 - 18, y0 + 26, 13, 700, red, anchor='end', letter_spacing=2)
+    s, _ = text(defs, str(f['sub']), cx, sy + 220, 17, 600, '#FFFFFF', anchor='middle', opacity=.88)
     g.append(s)
-    cx, cy = x0 + 62, y0 + 104
-    g.append(f'<circle class="pl" cx="{cx}" cy="{cy}" r="40" fill="none" stroke="{red}" stroke-width="2.5"/>')
-    g.append(f'<circle cx="{cx}" cy="{cy}" r="40" fill="{red}" fill-opacity=".12"/>')
-    g.append(icon('rednote', cx, cy, 38, red, 2.2))
-    s, _ = text(defs, str(f['name']), x0 + 124, y0 + 98, 27, 800, t.ink)
+    s, _ = text(defs, str(f['desc']), cx, sy + 262, 16, 500, '#FFFFFF', anchor='middle', opacity=.8)
     g.append(s)
-    s, _ = text(defs, str(f['sub']), x0 + 124, y0 + 130, 16, 600, t.muted)
+    fy = sy + SHOT_H + 14
+    ps, _ = pill(defs, '小红书 · 关注我们', x0 + 18, fy, 14, red, 28)
+    g.append(ps)
+    s, _ = text(defs, '去关注', x0 + w0 - 40, fy + 19, 15, 700, red, anchor='end')
     g.append(s)
-    for i, line in enumerate(wrap(str(f['desc']), 19, 500, w0 - 40, 2)):
-        s, _ = text(defs, line, x0 + 18, y0 + 182 + i * 28, 19, 500, t.body)
-        g.append(s)
-    s, w = text(defs, '去关注', x0 + 18, y0 + h0 - 22, 16, 700, red)
-    g.append(s)
-    g.append(f'<path d="M{x0 + 26 + w:.1f} {y0 + h0 - 27.5}h14m-5-5 5 5-5 5" fill="none" stroke="{red}" stroke-width="2" '
+    g.append(f'<path d="M{x0 + w0 - 34:.1f} {fy + 14}h13m-5-5 5 5-5 5" fill="none" stroke="{red}" stroke-width="2" '
              f'stroke-linecap="round" stroke-linejoin="round"/>')
     css = ('.pl{transform-box:fill-box;transform-origin:center;animation:pl 3s ease-out infinite}'
-           '@keyframes pl{0%{transform:scale(1);opacity:.8}70%,100%{transform:scale(1.35);opacity:0}}')
+           '@keyframes pl{0%{transform:scale(1);opacity:.85}70%,100%{transform:scale(1.4);opacity:0}}')
     return svg(CW, CH, f'小红书：{f["name"]}（{f["sub"]}）', defs, extra, ''.join(g), css)
 
 
