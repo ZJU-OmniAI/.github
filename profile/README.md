@@ -105,6 +105,8 @@
 
 <p align="center"><a href="https://zju-omniai.github.io/blog/wall-oss-eval/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/blog/featured-dark.svg"><img alt="2026.12.19 技术报告：Steerable Mind, Clumsy Hands：自回归 VLA 的真机评测：WALL-OSS-1.0 的语义可操控性、空间推理局限与知行鸿沟" src="assets/blog/featured-light.svg" width="100%"></picture></a></p>
 
+<p align="center"><a href="https://zju-omniai.github.io/blog/awesome-jev/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/blog/awesome-jev-dark.svg"><img alt="Jev：结构化决策模型及其在 Agent 与具身智能中的应用" src="assets/blog/awesome-jev-light.svg" width="33%" align="top"></picture></a><a href="https://zju-omniai.github.io/blog/closed-loop-vla/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/blog/closed-loop-vla-dark.svg"><img alt="Closed-Loop VLA Agents" src="assets/blog/closed-loop-vla-light.svg" width="33%" align="top"></picture></a><a href="https://zju-omniai.github.io/blog/awesome-world-model/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/blog/awesome-world-model-dark.svg"><img alt="World Model：从环境表征、未来预测到具身行动" src="assets/blog/awesome-world-model-light.svg" width="33%" align="top"></picture></a></p>
+
 <p align="center"><a href="https://zju-omniai.github.io/blog/"><b>📝 全部文章 · All posts →</b></a> &nbsp;·&nbsp; <a href="https://zju-omniai.github.io/blog/feed.xml">RSS</a></p>
 
 <!-- BLOG:END -->
