@@ -45,8 +45,8 @@
     },
     "spatial-interactor": {
       "datasets": 5283,
-      "models": 1082,
-      "total": 6365
+      "models": 1084,
+      "total": 6367
     },
     "verirl": {
       "datasets": 997,
@@ -80,7 +80,7 @@
     "model:kagakouko/Spatial-Interactor-Qwen2.5-VL-3B": 211,
     "model:kagakouko/Spatial-Interactor-Qwen2.5-VL-7B": 269,
     "model:kagakouko/Spatial-Interactor-Qwen3-VL-4B": 332,
-    "model:kagakouko/Spatial-Interactor-Qwen3-VL-8B": 270,
+    "model:kagakouko/Spatial-Interactor-Qwen3-VL-8B": 272,
     "model:t0rn0d0/VLA-Delta-base": 71,
     "model:t0rn0d0/VLA-Delta-libero": 116,
     "model:t0rn0d0/VLA-Delta-robotwin": 36,
@@ -89,8 +89,8 @@
   "schemaVersion": 1,
   "team": {
     "datasets": 164040,
-    "models": 2255,
-    "total": 166295
+    "models": 2257,
+    "total": 166297
   },
-  "updatedAt": "2026-12-21T17:13:23+00:00"
+  "updatedAt": "2026-12-22T11:51:11+00:00"
 }
