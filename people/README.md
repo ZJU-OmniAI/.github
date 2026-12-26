@@ -24,10 +24,10 @@
 </td>
 <td valign="top" width="50%">
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/faces/wenqi-zhang-dark.svg"><img alt="Wenqi Zhang" src="assets/faces/wenqi-zhang-light.svg" align="left" width="112"></picture>
-<b><a href="https://zwq2018.github.io/">Wenqi Zhang</a> · 张文祺</b><br>
+<b><a href="https://person.zju.edu.cn/wenqizhang">Wenqi Zhang</a> · 张文祺</b><br>
 <sub>Faculty · Zhejiang University</sub><br>
 <sub>zhangwenqi [AT] zju.edu.cn</sub><br>
-<a href="https://zwq2018.github.io/" title="Homepage"><img src="../profile/assets/icons/homepage.svg" alt="Homepage" width="18" height="18"></a>&nbsp;&nbsp;<a href="https://scholar.google.com/citations?user=C6Bmfw8AAAAJ" title="Google Scholar"><img src="../profile/assets/icons/scholar.svg" alt="Google Scholar" width="18" height="18"></a>&nbsp;&nbsp;<a href="https://github.com/zwq2018" title="GitHub"><img src="../profile/assets/icons/github.svg" alt="GitHub" width="18" height="18"></a>&nbsp;&nbsp;<a href="mailto:zhangwenqi@zju.edu.cn" title="Email"><img src="../profile/assets/icons/email.svg" alt="Email" width="18" height="18"></a>
+<a href="https://person.zju.edu.cn/wenqizhang" title="Homepage"><img src="../profile/assets/icons/homepage.svg" alt="Homepage" width="18" height="18"></a>&nbsp;&nbsp;<a href="https://scholar.google.com/citations?user=C6Bmfw8AAAAJ" title="Google Scholar"><img src="../profile/assets/icons/scholar.svg" alt="Google Scholar" width="18" height="18"></a>&nbsp;&nbsp;<a href="https://github.com/zwq2018" title="GitHub"><img src="../profile/assets/icons/github.svg" alt="GitHub" width="18" height="18"></a>&nbsp;&nbsp;<a href="mailto:zhangwenqi@zju.edu.cn" title="Email"><img src="../profile/assets/icons/email.svg" alt="Email" width="18" height="18"></a>
 <br><img src="../profile/assets/spacer.svg" alt="" width="400" height="1">
 </td>
 </tr>

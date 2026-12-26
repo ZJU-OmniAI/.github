@@ -193,6 +193,60 @@
       "project": "VLA-Corrector",
       "repo": "https://github.com/ZJU-OmniAI/vla-corrector",
       "page": "https://zju-omniai.github.io/vla-corrector/"
+    },
+    {
+      "id": "gft-qingke",
+      "date": "2026.05",
+      "outlet": "青稞 AI",
+      "title": "ACL 2026 Findings | 浙大提出 GFT：On-Policy SFT 视角下的奖励微调",
+      "url": "https://mp.weixin.qq.com/s/npZq21S-gWY75yxbZeSEpQ",
+      "project": "GFT",
+      "repo": "https://github.com/ZJU-OmniAI/GFT"
+    },
+    {
+      "id": "embodied-reasoner-synced",
+      "date": "2025.04",
+      "outlet": "机器之心",
+      "title": "具身交互推理: 图像-思考-行动交织思维链让机器人会思考、会交互",
+      "url": "https://www.sohu.com/a/889469911_129720",
+      "project": "Embodied-Reasoner",
+      "repo": "https://github.com/ZJU-OmniAI/Embodied-Omni/tree/main/embodied_reasoner",
+      "page": "https://embodied-reasoner.github.io/"
+    },
+    {
+      "id": "self-instruct-aiera",
+      "date": "2024.08",
+      "outlet": "新智元",
+      "title": "多模态LLM视觉推理能力堪忧，浙大领衔用GPT-4合成数据构建多模态基准",
+      "url": "https://www.thepaper.cn/newsDetail_forward_28346662",
+      "project": "Multimodal Self-Instruct",
+      "repo": "https://github.com/zwq2018/Multi-modal-Self-instruct",
+      "page": "https://multi-modal-self-instruct.github.io"
+    },
+    {
+      "id": "self-contrast-mittr",
+      "date": "2024.03",
+      "outlet": "MIT 科技评论",
+      "title": "提升大语言模型自我反思能力，浙大团队自我对比新策略优化模型效果",
+      "url": "https://www.mittrchina.com/news/detail/13106",
+      "project": "Self-Contrast",
+      "repo": "https://aclanthology.org/2024.acl-long.197/"
+    },
+    {
+      "id": "agent-pro-qbitai",
+      "date": "2024.03",
+      "outlet": "量子位",
+      "title": "浙大&中科院让Agent学会自我进化，玩德州扑克心机尽显",
+      "url": "https://www.qbitai.com/2024/03/127294.html",
+      "extra": [
+        [
+          "将门创投解读",
+          "https://mp.weixin.qq.com/s/gD4pZc6pvX8f_62uiPJacg"
+        ]
+      ],
+      "project": "Agent-Pro",
+      "repo": "https://github.com/ZJU-OmniAI/Agent-Pro",
+      "page": "https://zju-omniai.github.io/Agent-Pro/"
     }
   ]
 }
