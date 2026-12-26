@@ -312,7 +312,7 @@ def section(data: dict[str, list[Item]]) -> str:
         out.append(f'- **{a["date"]}** &nbsp;`{tag}`&nbsp; 恭喜 {join_zh([paper_md(p) for p in ps])} 中稿 {a["venue"]}！')
     out += ['', '**📰 媒体报道 · Media Coverage**', '']
     for m in media:
-        links = [f'[{a}]({u})' for a, u in m.get('extra', [])] + [f'[**{m["project"]}**]({m["repo"]})', f'[项目主页]({m["page"]})']  # type: ignore[union-attr]
+        links = [f'[{a}]({u})' for a, u in m.get('extra', [])] + [f'[**{m["project"]}**]({m["repo"]})'] + ([f'[项目主页]({m["page"]})'] if m.get('page') else [])  # type: ignore[union-attr]
         out.append(f'- **{m["date"]}** &nbsp;`{m["outlet"]}`&nbsp; [《{m["title"]}》]({m["url"]}) · ' + ' · '.join(links))
     out += ['', '</details>', '', '<details>', '<summary><b>🖼️ 图文版</b>：喜报与媒体报道卡片（点击展开）</summary>', '',
             '<p align="center">' + picture('assets/news/accepted', alt_hero, FULL) + '</p>', '']
