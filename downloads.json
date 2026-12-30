@@ -1,17 +1,17 @@
 {
   "groups": {
     "embodied-omni": {
-      "datasets": 160186,
+      "datasets": 161029,
       "models": 79,
-      "total": 160265
+      "total": 161108
     }
   },
   "metric": "downloadsAllTime",
   "projects": {
     "embodied-memory-bench": {
-      "datasets": 128098,
+      "datasets": 128779,
       "models": 0,
-      "total": 128098
+      "total": 128779
     },
     "embodied-navigator": {
       "datasets": 0,
@@ -19,44 +19,44 @@
       "total": 79
     },
     "embodied-reasoner": {
-      "datasets": 32088,
+      "datasets": 32250,
       "models": 0,
-      "total": 32088
+      "total": 32250
     },
     "gft": {
-      "datasets": 591,
+      "datasets": 592,
       "models": 0,
-      "total": 591
+      "total": 592
     },
     "omnex-vl": {
-      "datasets": 421,
+      "datasets": 424,
       "models": 69,
-      "total": 490
+      "total": 493
     },
     "provise": {
-      "datasets": 3273,
+      "datasets": 3283,
       "models": 0,
-      "total": 3273
+      "total": 3283
     },
     "scene-designer": {
-      "datasets": 1399,
+      "datasets": 1412,
       "models": 188,
-      "total": 1587
+      "total": 1600
     },
     "spatial-interactor": {
-      "datasets": 5514,
-      "models": 1134,
-      "total": 6648
+      "datasets": 5565,
+      "models": 1137,
+      "total": 6702
     },
     "verirl": {
-      "datasets": 1043,
+      "datasets": 1046,
       "models": 635,
-      "total": 1678
+      "total": 1681
     },
     "vla-delta": {
       "datasets": 0,
-      "models": 241,
-      "total": 241
+      "models": 242,
+      "total": 242
     },
     "vla-rolling": {
       "datasets": 0,
@@ -65,32 +65,32 @@
     }
   },
   "resources": {
-    "dataset:OmniAI-ZJU/NuminaMath-Cot-Distillation-100K": 591,
-    "dataset:OmniAI-ZJU/OMNEX-VL-DATA": 421,
-    "dataset:XuanyuLiu/Scene-OTC-Bench": 1399,
-    "dataset:kagakouko/LSI-108K": 5514,
-    "dataset:lzLiang/EmbodiedMemoryBench": 128098,
-    "dataset:tttboy/Veribench-53K": 1043,
-    "dataset:wx91726/SpatialGen-Bench": 3273,
-    "dataset:zwq2018/embodied_reasoner": 32088,
+    "dataset:OmniAI-ZJU/NuminaMath-Cot-Distillation-100K": 592,
+    "dataset:OmniAI-ZJU/OMNEX-VL-DATA": 424,
+    "dataset:XuanyuLiu/Scene-OTC-Bench": 1412,
+    "dataset:kagakouko/LSI-108K": 5565,
+    "dataset:lzLiang/EmbodiedMemoryBench": 128779,
+    "dataset:tttboy/Veribench-53K": 1046,
+    "dataset:wx91726/SpatialGen-Bench": 3283,
+    "dataset:zwq2018/embodied_reasoner": 32250,
     "model:Chenbao77/VLA-Rolling": 0,
     "model:OmniAI-ZJU/OMNEX-VL": 69,
     "model:UnderTides/Embodied-Navigator-7B-GRPO": 79,
     "model:XuanyuLiu/Scene-Builder-Qwen3-VL-8B-Instruct": 188,
     "model:kagakouko/Spatial-Interactor-Qwen2.5-VL-3B": 218,
-    "model:kagakouko/Spatial-Interactor-Qwen2.5-VL-7B": 277,
-    "model:kagakouko/Spatial-Interactor-Qwen3-VL-4B": 351,
-    "model:kagakouko/Spatial-Interactor-Qwen3-VL-8B": 288,
+    "model:kagakouko/Spatial-Interactor-Qwen2.5-VL-7B": 278,
+    "model:kagakouko/Spatial-Interactor-Qwen3-VL-4B": 352,
+    "model:kagakouko/Spatial-Interactor-Qwen3-VL-8B": 289,
     "model:t0rn0d0/VLA-Delta-base": 76,
-    "model:t0rn0d0/VLA-Delta-libero": 123,
+    "model:t0rn0d0/VLA-Delta-libero": 124,
     "model:t0rn0d0/VLA-Delta-robotwin": 42,
     "model:tttboy/Verirl-CodeQwen2.5": 635
   },
   "schemaVersion": 1,
   "team": {
-    "datasets": 172427,
-    "models": 2346,
-    "total": 174773
+    "datasets": 173351,
+    "models": 2350,
+    "total": 175701
   },
-  "updatedAt": "2026-12-29T16:44:22+00:00"
+  "updatedAt": "2026-12-30T17:58:23+00:00"
 }
