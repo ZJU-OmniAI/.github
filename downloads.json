@@ -40,13 +40,13 @@
     },
     "scene-designer": {
       "datasets": 1412,
-      "models": 188,
-      "total": 1600
+      "models": 191,
+      "total": 1603
     },
     "spatial-interactor": {
       "datasets": 5565,
-      "models": 1137,
-      "total": 6702
+      "models": 1152,
+      "total": 6717
     },
     "verirl": {
       "datasets": 1046,
@@ -55,8 +55,8 @@
     },
     "vla-delta": {
       "datasets": 0,
-      "models": 242,
-      "total": 242
+      "models": 243,
+      "total": 243
     },
     "vla-rolling": {
       "datasets": 0,
@@ -76,21 +76,21 @@
     "model:Chenbao77/VLA-Rolling": 0,
     "model:OmniAI-ZJU/OMNEX-VL": 69,
     "model:UnderTides/Embodied-Navigator-7B-GRPO": 79,
-    "model:XuanyuLiu/Scene-Builder-Qwen3-VL-8B-Instruct": 188,
-    "model:kagakouko/Spatial-Interactor-Qwen2.5-VL-3B": 218,
-    "model:kagakouko/Spatial-Interactor-Qwen2.5-VL-7B": 278,
-    "model:kagakouko/Spatial-Interactor-Qwen3-VL-4B": 352,
-    "model:kagakouko/Spatial-Interactor-Qwen3-VL-8B": 289,
+    "model:XuanyuLiu/Scene-Builder-Qwen3-VL-8B-Instruct": 191,
+    "model:kagakouko/Spatial-Interactor-Qwen2.5-VL-3B": 219,
+    "model:kagakouko/Spatial-Interactor-Qwen2.5-VL-7B": 281,
+    "model:kagakouko/Spatial-Interactor-Qwen3-VL-4B": 361,
+    "model:kagakouko/Spatial-Interactor-Qwen3-VL-8B": 291,
     "model:t0rn0d0/VLA-Delta-base": 76,
-    "model:t0rn0d0/VLA-Delta-libero": 124,
+    "model:t0rn0d0/VLA-Delta-libero": 125,
     "model:t0rn0d0/VLA-Delta-robotwin": 42,
     "model:tttboy/Verirl-CodeQwen2.5": 635
   },
   "schemaVersion": 1,
   "team": {
     "datasets": 173351,
-    "models": 2350,
-    "total": 175701
+    "models": 2369,
+    "total": 175720
   },
-  "updatedAt": "2026-12-30T17:58:23+00:00"
+  "updatedAt": "2026-12-31T19:13:49+00:00"
 }
